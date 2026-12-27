@@ -28,10 +28,10 @@ Markdown(site.result_markdown(data["fit"]))
 ```
 
 ```{python}
-figures.oc_figure(data["times"], data["fit"])
+figures.oc_figure(data["times"], data["fit"], target)
 ```
 
-Zero is the published T0 and period with no decay term. Points below zero are transits that arrive early. The dotted curve is the published decay, drawn without any fit to these points.
+The grey line at zero is the published T0 and period with no decay term. Points below zero are transits that arrive early. The dotted curve is the published decay, drawn without any fit to these points.
 
 ## Target
 
