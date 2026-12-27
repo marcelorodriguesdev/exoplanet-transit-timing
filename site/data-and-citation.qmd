@@ -58,6 +58,14 @@ Lightkurve asks for this citation [@lightkurve]:
 
 > This research made use of Lightkurve, a Python package for Kepler and TESS data analysis (Lightkurve Collaboration, 2018).
 
+## Access dates of the references
+
+APA 7 shows a retrieval date for web pages but not for journal articles with a DOI. This table gives the date for every reference.
+
+```{python}
+site.reference_dates_table().style.hide(axis="index")
+```
+
 ## Access log
 
 Every external source that was opened, with its date and status.
