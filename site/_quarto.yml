@@ -8,11 +8,11 @@ website:
     left:
       - href: index.qmd
         text: Result
-      - href: analise.qmd
+      - href: analysis.qmd
         text: Analysis
-      - href: metodos.qmd
+      - href: methods.qmd
         text: Methods
-      - href: dados_e_citacao.qmd
+      - href: data-and-citation.qmd
         text: Data and citation
 
 lang: en

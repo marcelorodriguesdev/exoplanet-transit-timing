@@ -69,8 +69,8 @@ Every constant is in `config/analysis.json`. Every target value is in `config/ta
 
 The workflow `.github/workflows/update.yml` looks for new SPOC sectors and for a new default ephemeris. It runs only when you start it by hand, and its weekly schedule is commented out.
 
-- The job `analisar` measures new sectors, writes `results/diff_YYYY-MM-DD.md` and opens a pull request. It publishes nothing.
-- The job `publicar` waits for approval, checks that the pull request is merged, and then publishes the site from `main`.
+- The job `analyze` measures new sectors, writes `results/diff_YYYY-MM-DD.md` and opens a pull request. It publishes nothing.
+- The job `publish` waits for approval, checks that the pull request is merged, and then publishes the site from `main`.
 
 The first job uses short MCMC chains (`TRANSIT_MCMC_PROFILE=ci`), which are too short to pass the convergence check. The report counts the transits affected. Before you merge, check out the branch, run `python -m src.run_all`, and commit the new results.
 
@@ -81,12 +81,12 @@ Do these steps once on GitHub:
 1. **Settings > Environments > publicacao > Required reviewers:** add the repository owner. Without this rule, both workflows publish without waiting for anyone.
 2. **Settings > Branches:** add a rule on `main` that requires 1 approved pull request before merge.
 3. **Settings > Notifications:** choose to receive workflow emails only on failure, if you prefer.
-4. **Settings > Actions > General:** select "Allow GitHub Actions to create and approve pull requests". Without it, `analisar` cannot open the pull request.
+4. **Settings > Actions > General:** select "Allow GitHub Actions to create and approve pull requests". Without it, `analyze` cannot open the pull request.
 5. **First publication:** run `quarto publish gh-pages site` once on your computer. The [Quarto action](https://github.com/quarto-dev/quarto-actions/tree/main/publish) requires this to create the `gh-pages` branch.
 
 `publish.yml` starts on every push to `main`, runs the checks, and then waits for approval in the same `publicacao` environment. Nothing is published until the reviewer approves. The approval depends on step 1, so do that step before the first push to `main`.
 
-A merged update starts `publish.yml` too, so two approvals wait: that one and `publicar`. Approve one and reject the other. Both publish the same `main`.
+A merged update starts `publish.yml` too, so two approvals wait: that one and `publish`. Approve one and reject the other. Both publish the same `main`.
 
 ## Sources
 
