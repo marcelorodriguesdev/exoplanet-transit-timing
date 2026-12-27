@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Methods – WASP-12 b transit timing</title>
+<title>Data and citation – WASP-12 b transit timing</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,7 +66,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -123,15 +123,15 @@ div.csl-indent {
 <span class="menu-text">Result</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./analise.html"> 
+    <a class="nav-link" href="./analysis.html"> 
 <span class="menu-text">Analysis</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./metodos.html" aria-current="page"> 
+    <a class="nav-link" href="./methods.html"> 
 <span class="menu-text">Methods</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./dados_e_citacao.html"> 
+    <a class="nav-link active" href="./data-and-citation.html" aria-current="page"> 
 <span class="menu-text">Data and citation</span></a>
   </li>  
 </ul>
@@ -151,14 +151,10 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline">Pipeline</a></li>
-  <li><a href="#time-system" id="toc-time-system" class="nav-link" data-scroll-target="#time-system">Time system</a></li>
-  <li><a href="#transit-model" id="toc-transit-model" class="nav-link" data-scroll-target="#transit-model">Transit model</a></li>
-  <li><a href="#sampling-and-priors" id="toc-sampling-and-priors" class="nav-link" data-scroll-target="#sampling-and-priors">Sampling and priors</a></li>
-  <li><a href="#convergence" id="toc-convergence" class="nav-link" data-scroll-target="#convergence">Convergence</a></li>
-  <li><a href="#line-parabola-and-decision-rule" id="toc-line-parabola-and-decision-rule" class="nav-link" data-scroll-target="#line-parabola-and-decision-rule">Line, parabola and decision rule</a></li>
-  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
-  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link active" data-scroll-target="#data">Data</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#access-log" id="toc-access-log" class="nav-link" data-scroll-target="#access-log">Access log</a></li>
   <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
   </ul>
 </nav>
@@ -168,7 +164,7 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Methods</h1>
+<h1 class="title">Data and citation</h1>
 </div>
 
 
@@ -185,408 +181,311 @@ div.csl-indent {
 </header>
 
 
-<section id="pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
-<p>The command <code>python -m src.run_all</code> runs every step below, from download to figures. The tables on this page are read from the stored run, not typed by hand.</p>
-<ol type="1">
-<li><strong>Select.</strong> Read all cadences, remove NaNs, keep only <code>quality == 0</code>, and divide by the median.</li>
-<li><strong>Mask.</strong> Flag the predicted transits with <code>create_transit_mask</code>. The mask is a little longer than the transit, to protect ingress and egress.</li>
-<li><strong>Detrend.</strong> Run <code>flatten</code> with that mask, so the transits do not influence the trend and are not removed.</li>
-<li><strong>Cut.</strong> Take a window of ±1.5 transit durations around each predicted transit. Skip windows with poor coverage overall, at ingress or at egress.</li>
-<li><strong>Fit the shape.</strong> Fold all windows and fit one average transit.</li>
-<li><strong>Fit each time.</strong> Keep that shape fixed and fit every transit separately.</li>
-<li><strong>Compare.</strong> Compute O−C and fit a line and a parabola.</li>
-</ol>
-<div id="e4fd412d" class="cell" data-execution_count="2">
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The light curves are SPOC products for the TESS mission, from the Mikulski Archive for Space Telescopes <span class="citation" data-cites="mast-tess">(<a href="#ref-mast-tess" role="doc-biblioref">TESS Team, 2021</a>)</span>.</p>
+<div id="e0433c26" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <style type="text/css">
 </style>
 
-<table id="T_c7b8b" class="caption-top table table-sm table-striped small">
+<table id="T_c2b38" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_c7b8b_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
-<th id="T_c7b8b_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
-<th id="T_c7b8b_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
+<th id="T_c2b38_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Sector</th>
+<th id="T_c2b38_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Cadence (s)</th>
+<th id="T_c2b38_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Points</th>
+<th id="T_c2b38_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Flux column</th>
+<th id="T_c2b38_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Data release</th>
+<th id="T_c2b38_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">SPOC version</th>
+<th id="T_c2b38_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">Transits expected</th>
+<th id="T_c2b38_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">Transits fitted</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_c7b8b_row0_col0" class="data row0 col0">download</td>
-<td id="T_c7b8b_row0_col1" class="data row0 col1">mission</td>
-<td id="T_c7b8b_row0_col2" class="data row0 col2">TESS</td>
+<td id="T_c2b38_row0_col0" class="data row0 col0">20</td>
+<td id="T_c2b38_row0_col1" class="data row0 col1">120</td>
+<td id="T_c2b38_row0_col2" class="data row0 col2">18954</td>
+<td id="T_c2b38_row0_col3" class="data row0 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row0_col4" class="data row0 col4">73</td>
+<td id="T_c2b38_row0_col5" class="data row0 col5">spoc-5.0.96-20230729</td>
+<td id="T_c2b38_row0_col6" class="data row0 col6">24</td>
+<td id="T_c2b38_row0_col7" class="data row0 col7">21</td>
 </tr>
 <tr class="even">
-<td id="T_c7b8b_row1_col0" class="data row1 col0">download</td>
-<td id="T_c7b8b_row1_col1" class="data row1 col1">author</td>
-<td id="T_c7b8b_row1_col2" class="data row1 col2">SPOC</td>
+<td id="T_c2b38_row1_col0" class="data row1 col0">43</td>
+<td id="T_c2b38_row1_col1" class="data row1 col1">120</td>
+<td id="T_c2b38_row1_col2" class="data row1 col2">17804</td>
+<td id="T_c2b38_row1_col3" class="data row1 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row1_col4" class="data row1 col4">62</td>
+<td id="T_c2b38_row1_col5" class="data row1 col5">spoc-5.0.45-20211006</td>
+<td id="T_c2b38_row1_col6" class="data row1 col6">22</td>
+<td id="T_c2b38_row1_col7" class="data row1 col7">20</td>
 </tr>
 <tr class="odd">
-<td id="T_c7b8b_row2_col0" class="data row2 col0">download</td>
-<td id="T_c7b8b_row2_col1" class="data row2 col1">exptime_seconds</td>
-<td id="T_c7b8b_row2_col2" class="data row2 col2">120</td>
+<td id="T_c2b38_row2_col0" class="data row2 col0">44</td>
+<td id="T_c2b38_row2_col1" class="data row2 col1">120</td>
+<td id="T_c2b38_row2_col2" class="data row2 col2">17466</td>
+<td id="T_c2b38_row2_col3" class="data row2 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row2_col4" class="data row2 col4">64</td>
+<td id="T_c2b38_row2_col5" class="data row2 col5">spoc-5.0.50-20211123</td>
+<td id="T_c2b38_row2_col6" class="data row2 col6">22</td>
+<td id="T_c2b38_row2_col7" class="data row2 col7">20</td>
 </tr>
 <tr class="even">
-<td id="T_c7b8b_row3_col0" class="data row3 col0">download</td>
-<td id="T_c7b8b_row3_col1" class="data row3 col1">flux_column</td>
-<td id="T_c7b8b_row3_col2" class="data row3 col2">pdcsap_flux</td>
+<td id="T_c2b38_row3_col0" class="data row3 col0">45</td>
+<td id="T_c2b38_row3_col1" class="data row3 col1">120</td>
+<td id="T_c2b38_row3_col2" class="data row3 col2">18089</td>
+<td id="T_c2b38_row3_col3" class="data row3 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row3_col4" class="data row3 col4">65</td>
+<td id="T_c2b38_row3_col5" class="data row3 col5">spoc-5.0.54-20211208</td>
+<td id="T_c2b38_row3_col6" class="data row3 col6">23</td>
+<td id="T_c2b38_row3_col7" class="data row3 col7">21</td>
 </tr>
 <tr class="odd">
-<td id="T_c7b8b_row4_col0" class="data row4 col0">download</td>
-<td id="T_c7b8b_row4_col1" class="data row4 col1">flux_column_reason</td>
-<td id="T_c7b8b_row4_col2" class="data row4 col2">PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.</td>
+<td id="T_c2b38_row4_col0" class="data row4 col0">71</td>
+<td id="T_c2b38_row4_col1" class="data row4 col1">120</td>
+<td id="T_c2b38_row4_col2" class="data row4 col2">18677</td>
+<td id="T_c2b38_row4_col3" class="data row4 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row4_col4" class="data row4 col4">100</td>
+<td id="T_c2b38_row4_col5" class="data row4 col5">spoc-5.0.101-20231004</td>
+<td id="T_c2b38_row4_col6" class="data row4 col6">22</td>
+<td id="T_c2b38_row4_col7" class="data row4 col7">19</td>
 </tr>
 <tr class="even">
-<td id="T_c7b8b_row5_col0" class="data row5 col0">download</td>
-<td id="T_c7b8b_row5_col1" class="data row5 col1">initial_sectors</td>
-<td id="T_c7b8b_row5_col2" class="data row5 col2">[20, 43, 44, 45, 71, 72]</td>
-</tr>
-<tr class="odd">
-<td id="T_c7b8b_row6_col0" class="data row6 col0">cleaning</td>
-<td id="T_c7b8b_row6_col1" class="data row6 col1">mask_duration_factor</td>
-<td id="T_c7b8b_row6_col2" class="data row6 col2">1.2</td>
-</tr>
-<tr class="even">
-<td id="T_c7b8b_row7_col0" class="data row7 col0">cleaning</td>
-<td id="T_c7b8b_row7_col1" class="data row7 col1">flatten_window_days</td>
-<td id="T_c7b8b_row7_col2" class="data row7 col2">1.0</td>
-</tr>
-<tr class="odd">
-<td id="T_c7b8b_row8_col0" class="data row8 col0">cleaning</td>
-<td id="T_c7b8b_row8_col1" class="data row8 col1">flatten_polyorder</td>
-<td id="T_c7b8b_row8_col2" class="data row8 col2">2</td>
-</tr>
-<tr class="even">
-<td id="T_c7b8b_row9_col0" class="data row9 col0">cleaning</td>
-<td id="T_c7b8b_row9_col1" class="data row9 col1">flatten_break_tolerance_cadences</td>
-<td id="T_c7b8b_row9_col2" class="data row9 col2">180</td>
-</tr>
-<tr class="odd">
-<td id="T_c7b8b_row10_col0" class="data row10 col0">window</td>
-<td id="T_c7b8b_row10_col1" class="data row10 col1">half_width_durations</td>
-<td id="T_c7b8b_row10_col2" class="data row10 col2">1.5</td>
-</tr>
-<tr class="even">
-<td id="T_c7b8b_row11_col0" class="data row11 col0">window</td>
-<td id="T_c7b8b_row11_col1" class="data row11 col1">min_window_coverage</td>
-<td id="T_c7b8b_row11_col2" class="data row11 col2">0.7</td>
-</tr>
-<tr class="odd">
-<td id="T_c7b8b_row12_col0" class="data row12 col0">window</td>
-<td id="T_c7b8b_row12_col1" class="data row12 col1">min_contact_coverage</td>
-<td id="T_c7b8b_row12_col2" class="data row12 col2">0.7</td>
-</tr>
-<tr class="even">
-<td id="T_c7b8b_row13_col0" class="data row13 col0">window</td>
-<td id="T_c7b8b_row13_col1" class="data row13 col1">contact_half_width_days</td>
-<td id="T_c7b8b_row13_col2" class="data row13 col2">0.02</td>
+<td id="T_c2b38_row5_col0" class="data row5 col0">72</td>
+<td id="T_c2b38_row5_col1" class="data row5 col1">120</td>
+<td id="T_c2b38_row5_col2" class="data row5 col2">18292</td>
+<td id="T_c2b38_row5_col3" class="data row5 col3">PDCSAP_FLUX</td>
+<td id="T_c2b38_row5_col4" class="data row5 col4">102</td>
+<td id="T_c2b38_row5_col5" class="data row5 col5">spoc-5.0.103-20231116</td>
+<td id="T_c2b38_row5_col6" class="data row5 col6">22</td>
+<td id="T_c2b38_row5_col7" class="data row5 col7">18</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</section>
-<section id="time-system" class="level2">
-<h2 class="anchored" data-anchor-id="time-system">Time system</h2>
-<p>SPOC files give barycentric time in TDB with an offset stored in the header. The code checks the time system and adds the offset, which gives BJD_TDB. The published T0 is also in BJD_TDB.</p>
-</section>
-<section id="transit-model" class="level2">
-<h2 class="anchored" data-anchor-id="transit-model">Transit model</h2>
-<p>The model is <code>batman</code> <span class="citation" data-cites="kreidberg2015">(<a href="#ref-kreidberg2015" role="doc-biblioref">Kreidberg, 2015</a>)</span> with a circular orbit and quadratic limb darkening, multiplied by a straight baseline. It is averaged over the exposure time.</p>
-<p>The folded fit has Gaussian priors on the scaled semi-major axis and the impact parameter, from <span class="citation" data-cites="collins2017">Collins et al. (<a href="#ref-collins2017" role="doc-biblioref">2017</a>)</span>. Limb darkening is free and uses the parameters of <span class="citation" data-cites="kipping2013">Kipping (<a href="#ref-kipping2013" role="doc-biblioref">2013</a>)</span>. The published TESS limb-darkening tables at VizieR could not be used, because the service returned HTTP 404 on December 27, 2026.</p>
-<div id="2524dde2" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
-<style type="text/css">
-</style>
-
-<table id="T_510b1" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_510b1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Parameter</th>
-<th id="T_510b1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Median</th>
-<th id="T_510b1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Uncertainty</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_510b1_row0_col0" class="data row0 col0">radius ratio</td>
-<td id="T_510b1_row0_col1" class="data row0 col1">0.1163</td>
-<td id="T_510b1_row0_col2" class="data row0 col2">0.0004</td>
-</tr>
-<tr class="even">
-<td id="T_510b1_row1_col0" class="data row1 col0">scaled semi major axis</td>
-<td id="T_510b1_row1_col1" class="data row1 col1">3.0254</td>
-<td id="T_510b1_row1_col2" class="data row1 col2">0.0189</td>
-</tr>
-<tr class="odd">
-<td id="T_510b1_row2_col0" class="data row2 col0">impact parameter</td>
-<td id="T_510b1_row2_col1" class="data row2 col1">0.3715</td>
-<td id="T_510b1_row2_col2" class="data row2 col2">0.0200</td>
-</tr>
-<tr class="even">
-<td id="T_510b1_row3_col0" class="data row3 col0">u1</td>
-<td id="T_510b1_row3_col1" class="data row3 col1">0.2364</td>
-<td id="T_510b1_row3_col2" class="data row3 col2">0.0494</td>
-</tr>
-<tr class="odd">
-<td id="T_510b1_row4_col0" class="data row4 col0">u2</td>
-<td id="T_510b1_row4_col1" class="data row4 col1">0.2705</td>
-<td id="T_510b1_row4_col2" class="data row4 col2">0.0962</td>
-</tr>
-</tbody>
-</table>
+<div id="b504ab99" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<p>PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.</p>
 </div>
 </div>
+<p>The raw files are not in the repository. The pipeline downloads them, and <code>data/manifest.json</code> stores their names and SHA-256 checksums.</p>
+<p>MAST states that most of its data are in the public domain under CC0, and that users are expected to acknowledge the mission <span class="citation" data-cites="mast-policy">(<a href="#ref-mast-policy" role="doc-biblioref">Mikulski Archive for Space Telescopes, n.d.-a</a>)</span>. The MIT license of this repository covers the code only.</p>
 </section>
-<section id="sampling-and-priors" class="level2">
-<h2 class="anchored" data-anchor-id="sampling-and-priors">Sampling and priors</h2>
-<p>Each transit fit has five free parameters: mid-transit time, planet-to-star radius ratio, baseline level, baseline slope, and a factor that scales the flux errors. All five have uniform priors within the limits below. The scale factor is sampled in natural logarithm. The posterior is sampled with <code>emcee</code> <span class="citation" data-cites="foremanmackey2013">(<a href="#ref-foremanmackey2013" role="doc-biblioref">Foreman-Mackey et al., 2013</a>)</span>.</p>
-<div id="469c221f" class="cell" data-execution_count="4">
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Short baseline.</strong> The TESS sectors used here cover about four years. Published studies combine more than a decade of transits.</li>
+<li><strong>One telescope.</strong> Occultation times and radial velocities are not analysed. This work cannot separate orbital decay from other causes of a period change, such as apsidal precession.</li>
+<li><strong>Shared data.</strong> The published ephemeris already includes some TESS transits, so the agreement with it is not a fully independent test.</li>
+<li><strong>Fixed shape.</strong> All transits share one shape. Uncertainty in that shape is not added to the timing errors. The model is symmetric, so the effect on mid-transit times should be small.</li>
+<li><strong>White noise.</strong> The error scale absorbs extra scatter, but correlated noise inside a window is not modelled.</li>
+<li><strong>Limb darkening.</strong> It was fitted from the data and not compared with published tables, because VizieR was unavailable.</li>
+</ul>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>TESS, copied from the MAST page <span class="citation" data-cites="mast-ack">(<a href="#ref-mast-ack" role="doc-biblioref">Mikulski Archive for Space Telescopes, n.d.-b</a>)</span>, accessed on December 27, 2026 (<a href="https://archive.stsci.edu/publishing/mission-acknowledgements" class="uri">https://archive.stsci.edu/publishing/mission-acknowledgements</a>):</p>
+<blockquote class="blockquote">
+<p>This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555.</p>
+</blockquote>
+<p>NASA Exoplanet Archive, copied from its page <span class="citation" data-cites="nea-ack">(<a href="#ref-nea-ack" role="doc-biblioref">NASA Exoplanet Archive, 2025</a>)</span>, accessed on December 27, 2026 (<a href="https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html" class="uri">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</a>):</p>
+<blockquote class="blockquote">
+<p>This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.</p>
+</blockquote>
+<p>Lightkurve asks for this citation <span class="citation" data-cites="lightkurve">(<a href="#ref-lightkurve" role="doc-biblioref">Lightkurve Developers, n.d.</a>)</span>:</p>
+<blockquote class="blockquote">
+<p>This research made use of Lightkurve, a Python package for Kepler and TESS data analysis (Lightkurve Collaboration, 2018).</p>
+</blockquote>
+</section>
+<section id="access-log" class="level2">
+<h2 class="anchored" data-anchor-id="access-log">Access log</h2>
+<p>Every external source that was opened, with its date and status.</p>
+<div id="fdf1776e" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <style type="text/css">
 </style>
 
-<table id="T_0d8cc" class="caption-top table table-sm table-striped small">
+<table id="T_fcc0e" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_0d8cc_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
-<th id="T_0d8cc_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
-<th id="T_0d8cc_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
+<th id="T_fcc0e_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">url</th>
+<th id="T_fcc0e_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">access_date</th>
+<th id="T_fcc0e_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">excerpt_used</th>
+<th id="T_fcc0e_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">status</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_0d8cc_row0_col0" class="data row0 col0">priors</td>
-<td id="T_0d8cc_row0_col1" class="data row0 col1">time_offset_minutes</td>
-<td id="T_0d8cc_row0_col2" class="data row0 col2">[-60.0, 60.0]</td>
+<td id="T_fcc0e_row0_col0" class="data row0 col0">https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&amp;format=json</td>
+<td id="T_fcc0e_row0_col1" class="data row0 col1">2026-12-27</td>
+<td id="T_fcc0e_row0_col2" class="data row0 col2">WASP-12 b default row (Leonardi et al. 2024, row update 2025-02-12): period, T0, duration, TIC ID, coordinates. Row of Collins et al. 2017: transit shape</td>
+<td id="T_fcc0e_row0_col3" class="data row0 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row1_col0" class="data row1 col0">priors</td>
-<td id="T_0d8cc_row1_col1" class="data row1 col1">radius_ratio</td>
-<td id="T_0d8cc_row1_col2" class="data row1 col2">[0.05, 0.2]</td>
+<td id="T_fcc0e_row1_col0" class="data row1 col0">https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html</td>
+<td id="T_fcc0e_row1_col1" class="data row1 col1">2026-12-27</td>
+<td id="T_fcc0e_row1_col2" class="data row1 col2">Table name ps; column names checked in TAP_SCHEMA.columns; page last updated 24 July 2026</td>
+<td id="T_fcc0e_row1_col3" class="data row1 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row2_col0" class="data row2 col0">priors</td>
-<td id="T_0d8cc_row2_col1" class="data row2 col1">baseline_flux</td>
-<td id="T_0d8cc_row2_col2" class="data row2 col2">[0.95, 1.05]</td>
+<td id="T_fcc0e_row2_col0" class="data row2 col0">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</td>
+<td id="T_fcc0e_row2_col1" class="data row2 col1">2026-12-27</td>
+<td id="T_fcc0e_row2_col2" class="data row2 col2">Standard acknowledgement text; page last updated 13 August 2025</td>
+<td id="T_fcc0e_row2_col3" class="data row2 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row3_col0" class="data row3 col0">priors</td>
-<td id="T_0d8cc_row3_col1" class="data row3 col1">baseline_slope_per_day</td>
-<td id="T_0d8cc_row3_col2" class="data row3 col2">[-0.1, 0.1]</td>
+<td id="T_fcc0e_row3_col0" class="data row3 col0">https://mast.stsci.edu/api/v0/invoke</td>
+<td id="T_fcc0e_row3_col1" class="data row3 col1">2026-12-27</td>
+<td id="T_fcc0e_row3_col2" class="data row3 col2">SPOC 120 s light curves of TIC 86396382: sectors 20, 43, 44, 45, 71, 72. Light curve files downloaded</td>
+<td id="T_fcc0e_row3_col3" class="data row3 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row4_col0" class="data row4 col0">priors</td>
-<td id="T_0d8cc_row4_col1" class="data row4 col1">ln_error_scale</td>
-<td id="T_0d8cc_row4_col2" class="data row4 col2">[-2.0, 3.0]</td>
+<td id="T_fcc0e_row4_col0" class="data row4 col0">https://archive.stsci.edu/publishing/mission-acknowledgements</td>
+<td id="T_fcc0e_row4_col1" class="data row4 col1">2026-12-27</td>
+<td id="T_fcc0e_row4_col2" class="data row4 col2">TESS acknowledgement text</td>
+<td id="T_fcc0e_row4_col3" class="data row4 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row5_col0" class="data row5 col0">priors</td>
-<td id="T_0d8cc_row5_col1" class="data row5 col1">limb_darkening_q</td>
-<td id="T_0d8cc_row5_col2" class="data row5 col2">[0.0, 1.0]</td>
+<td id="T_fcc0e_row5_col0" class="data row5 col0">https://archive.stsci.edu/publishing/data-use</td>
+<td id="T_fcc0e_row5_col1" class="data row5 col1">2026-12-27</td>
+<td id="T_fcc0e_row5_col2" class="data row5 col2">Most MAST data are in the public domain (CC0); acknowledgement expected</td>
+<td id="T_fcc0e_row5_col3" class="data row5 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row6_col0" class="data row6 col0">mcmc</td>
-<td id="T_0d8cc_row6_col1" class="data row6 col1">profile</td>
-<td id="T_0d8cc_row6_col2" class="data row6 col2">production</td>
+<td id="T_fcc0e_row6_col0" class="data row6 col0">https://arxiv.org/html/2402.12120</td>
+<td id="T_fcc0e_row6_col1" class="data row6 col1">2026-12-27</td>
+<td id="T_fcc0e_row6_col2" class="data row6 col2">Leonardi et al. (2024), Eq. (4): T0, P, dP/dE = (-1.082 +/- 0.042)e-9 d/orbit, dP/dt = -31.27 +/- 1.23 ms/yr</td>
+<td id="T_fcc0e_row6_col3" class="data row6 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row7_col0" class="data row7 col0">mcmc</td>
-<td id="T_0d8cc_row7_col1" class="data row7 col1">walkers</td>
-<td id="T_0d8cc_row7_col2" class="data row7 col2">32</td>
+<td id="T_fcc0e_row7_col0" class="data row7 col0">https://arxiv.org/abs/2402.12120</td>
+<td id="T_fcc0e_row7_col1" class="data row7 col1">2026-12-27</td>
+<td id="T_fcc0e_row7_col2" class="data row7 col2">Leonardi et al. (2024), abstract: dP/dt = -30.72 +/- 2.67</td>
+<td id="T_fcc0e_row7_col3" class="data row7 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row8_col0" class="data row8 col0">mcmc</td>
-<td id="T_0d8cc_row8_col1" class="data row8 col1">steps</td>
-<td id="T_0d8cc_row8_col2" class="data row8 col2">5000</td>
+<td id="T_fcc0e_row8_col0" class="data row8 col0">https://arxiv.org/abs/1911.09131</td>
+<td id="T_fcc0e_row8_col1" class="data row8 col1">2026-12-27</td>
+<td id="T_fcc0e_row8_col2" class="data row8 col2">Yee et al. (2020), abstract: period decrease of 29 +/- 2 ms/yr</td>
+<td id="T_fcc0e_row8_col3" class="data row8 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row9_col0" class="data row9 col0">mcmc</td>
-<td id="T_0d8cc_row9_col1" class="data row9 col1">burn_in</td>
-<td id="T_0d8cc_row9_col2" class="data row9 col2">1000</td>
+<td id="T_fcc0e_row9_col0" class="data row9 col0">https://arxiv.org/abs/2012.02211</td>
+<td id="T_fcc0e_row9_col1" class="data row9 col1">2026-12-27</td>
+<td id="T_fcc0e_row9_col2" class="data row9 col2">Turner et al. (2021), abstract: decay rate of 32.53 +/- 1.62 ms/yr</td>
+<td id="T_fcc0e_row9_col3" class="data row9 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row10_col0" class="data row10 col0">mcmc</td>
-<td id="T_0d8cc_row10_col1" class="data row10 col1">shape_steps</td>
-<td id="T_0d8cc_row10_col2" class="data row10 col2">16000</td>
+<td id="T_fcc0e_row10_col0" class="data row10 col0">https://arxiv.org/abs/2201.08370</td>
+<td id="T_fcc0e_row10_col1" class="data row10 col1">2026-12-27</td>
+<td id="T_fcc0e_row10_col2" class="data row10 col2">Wong et al. (2022), abstract: -29.81 +/- 0.94 ms/yr</td>
+<td id="T_fcc0e_row10_col3" class="data row10 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row11_col0" class="data row11 col0">convergence</td>
-<td id="T_0d8cc_row11_col1" class="data row11 col1">min_autocorrelation_times</td>
-<td id="T_0d8cc_row11_col2" class="data row11 col2">50</td>
+<td id="T_fcc0e_row11_col0" class="data row11 col0">https://api.crossref.org/works/10.1051/0004-6361/202348363</td>
+<td id="T_fcc0e_row11_col1" class="data row11 col1">2026-12-27</td>
+<td id="T_fcc0e_row11_col2" class="data row11 col2">Bibliographic metadata of leonardi2024</td>
+<td id="T_fcc0e_row11_col3" class="data row11 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row12_col0" class="data row12 col0">convergence</td>
-<td id="T_0d8cc_row12_col1" class="data row12 col1">acceptance_fraction</td>
-<td id="T_0d8cc_row12_col2" class="data row12 col2">[0.15, 0.7]</td>
+<td id="T_fcc0e_row12_col0" class="data row12 col0">https://api.crossref.org/works/10.3847/2041-8213/ab5c16</td>
+<td id="T_fcc0e_row12_col1" class="data row12 col1">2026-12-27</td>
+<td id="T_fcc0e_row12_col2" class="data row12 col2">Bibliographic metadata of yee2020</td>
+<td id="T_fcc0e_row12_col3" class="data row12 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row13_col0" class="data row13 col0">model</td>
-<td id="T_0d8cc_row13_col1" class="data row13 col1">limb_darkening_law</td>
-<td id="T_0d8cc_row13_col2" class="data row13 col2">quadratic</td>
+<td id="T_fcc0e_row13_col0" class="data row13 col0">https://api.crossref.org/works/10.3847/1538-3881/abd178</td>
+<td id="T_fcc0e_row13_col1" class="data row13 col1">2026-12-27</td>
+<td id="T_fcc0e_row13_col2" class="data row13 col2">Bibliographic metadata of turner2021</td>
+<td id="T_fcc0e_row13_col3" class="data row13 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row14_col0" class="data row14 col0">model</td>
-<td id="T_0d8cc_row14_col1" class="data row14 col1">supersample_factor</td>
-<td id="T_0d8cc_row14_col2" class="data row14 col2">3</td>
+<td id="T_fcc0e_row14_col0" class="data row14 col0">https://api.crossref.org/works/10.3847/1538-3881/ac5680</td>
+<td id="T_fcc0e_row14_col1" class="data row14 col1">2026-12-27</td>
+<td id="T_fcc0e_row14_col2" class="data row14 col2">Bibliographic metadata of wong2022</td>
+<td id="T_fcc0e_row14_col3" class="data row14 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row15_col0" class="data row15 col0">model</td>
-<td id="T_0d8cc_row15_col1" class="data row15 col1">fold_bin_minutes</td>
-<td id="T_0d8cc_row15_col2" class="data row15 col2">4.0</td>
+<td id="T_fcc0e_row15_col0" class="data row15 col0">https://api.crossref.org/works/10.3847/1538-3881/153/2/78</td>
+<td id="T_fcc0e_row15_col1" class="data row15 col1">2026-12-27</td>
+<td id="T_fcc0e_row15_col2" class="data row15 col2">Bibliographic metadata of collins2017</td>
+<td id="T_fcc0e_row15_col3" class="data row15 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_0d8cc_row16_col0" class="data row16 col0">model</td>
-<td id="T_0d8cc_row16_col1" class="data row16 col1">eccentricity</td>
-<td id="T_0d8cc_row16_col2" class="data row16 col2">0.0</td>
+<td id="T_fcc0e_row16_col0" class="data row16 col0">https://api.crossref.org/works/10.3847/PSJ/ade3c2</td>
+<td id="T_fcc0e_row16_col1" class="data row16 col1">2026-12-27</td>
+<td id="T_fcc0e_row16_col2" class="data row16 col2">Bibliographic metadata of christiansen2025</td>
+<td id="T_fcc0e_row16_col3" class="data row16 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_0d8cc_row17_col0" class="data row17 col0">model</td>
-<td id="T_0d8cc_row17_col1" class="data row17 col1">omega_degrees</td>
-<td id="T_0d8cc_row17_col2" class="data row17 col2">90.0</td>
+<td id="T_fcc0e_row17_col0" class="data row17 col0">https://api.crossref.org/works/10.1086/683602</td>
+<td id="T_fcc0e_row17_col1" class="data row17 col1">2026-12-27</td>
+<td id="T_fcc0e_row17_col2" class="data row17 col2">Bibliographic metadata of kreidberg2015</td>
+<td id="T_fcc0e_row17_col3" class="data row17 col3">verified</td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>The reported time is the posterior median. The uncertainty is half the width of the central 68.27% interval. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in <code>transit_times.csv</code>.</p>
-</section>
-<section id="convergence" class="level2">
-<h2 class="anchored" data-anchor-id="convergence">Convergence</h2>
-<p>A chain counts as converged when its length after burn-in is at least the required number of autocorrelation times and the acceptance fraction is inside the limits above.</p>
-<div id="2c79e7fb" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
-<style type="text/css">
-</style>
-
-<table id="T_037e9" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_037e9_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Fit</th>
-<th id="T_037e9_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Converged</th>
-<th id="T_037e9_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Shortest chain (autocorrelation times)</th>
-<th id="T_037e9_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Acceptance fraction</th>
-</tr>
-</thead>
-<tbody>
 <tr class="odd">
-<td id="T_037e9_row0_col0" class="data row0 col0">Individual transits</td>
-<td id="T_037e9_row0_col1" class="data row0 col1">119 of 119</td>
-<td id="T_037e9_row0_col2" class="data row0 col2">61.5</td>
-<td id="T_037e9_row0_col3" class="data row0 col3">0.55 to 0.56</td>
+<td id="T_fcc0e_row18_col0" class="data row18 col0">https://api.crossref.org/works/10.1086/670067</td>
+<td id="T_fcc0e_row18_col1" class="data row18 col1">2026-12-27</td>
+<td id="T_fcc0e_row18_col2" class="data row18 col2">Bibliographic metadata of foremanmackey2013</td>
+<td id="T_fcc0e_row18_col3" class="data row18 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_037e9_row1_col0" class="data row1 col0">Folded transit shape</td>
-<td id="T_037e9_row1_col1" class="data row1 col1">1 of 1</td>
-<td id="T_037e9_row1_col2" class="data row1 col2">113.7</td>
-<td id="T_037e9_row1_col3" class="data row1 col3">0.44</td>
+<td id="T_fcc0e_row19_col0" class="data row19 col0">https://api.crossref.org/works/10.1093/mnras/stt1435</td>
+<td id="T_fcc0e_row19_col1" class="data row19 col1">2026-12-27</td>
+<td id="T_fcc0e_row19_col2" class="data row19 col2">Bibliographic metadata of kipping2013</td>
+<td id="T_fcc0e_row19_col3" class="data row19 col3">verified</td>
 </tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section id="line-parabola-and-decision-rule" class="level2">
-<h2 class="anchored" data-anchor-id="line-parabola-and-decision-rule">Line, parabola and decision rule</h2>
-<p>Both curves are weighted least-squares fits to O−C against epoch. When the reduced chi-square is above 1, the coefficient errors are multiplied by its square root. The quadratic coefficient gives the period change per orbit, which is converted to milliseconds per year.</p>
-<p>The data count as supporting orbital decay only if the period derivative is negative and both thresholds below are met. They are set in the configuration file.</p>
-<div id="e664a203" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display" data-execution_count="6">
-<style type="text/css">
-</style>
-
-<table id="T_886ac" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_886ac_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
-<th id="T_886ac_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
-<th id="T_886ac_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
-</tr>
-</thead>
-<tbody>
 <tr class="odd">
-<td id="T_886ac_row0_col0" class="data row0 col0">oc</td>
-<td id="T_886ac_row0_col1" class="data row0 col1">detection_sigma</td>
-<td id="T_886ac_row0_col2" class="data row0 col2">3.0</td>
+<td id="T_fcc0e_row20_col0" class="data row20 col0">https://api.datacite.org/dois/10.26133/NEA12</td>
+<td id="T_fcc0e_row20_col1" class="data row20 col1">2026-12-27</td>
+<td id="T_fcc0e_row20_col2" class="data row20 col2">Title and creator of the Planetary Systems Table</td>
+<td id="T_fcc0e_row20_col3" class="data row20 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_886ac_row1_col0" class="data row1 col0">oc</td>
-<td id="T_886ac_row1_col1" class="data row1 col1">delta_bic_threshold</td>
-<td id="T_886ac_row1_col2" class="data row1 col2">10.0</td>
+<td id="T_fcc0e_row21_col0" class="data row21 col0">https://api.datacite.org/dois/10.17909/t9-nmc8-f686</td>
+<td id="T_fcc0e_row21_col1" class="data row21 col1">2026-12-27</td>
+<td id="T_fcc0e_row21_col2" class="data row21 col2">Title and creator of TESS Light Curves - All Sectors</td>
+<td id="T_fcc0e_row21_col3" class="data row21 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_886ac_row2_col0" class="data row2 col0">oc</td>
-<td id="T_886ac_row2_col1" class="data row2 col1">large_oc_minutes</td>
-<td id="T_886ac_row2_col2" class="data row2 col2">10.0</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>A second check has no free parameters. The archive T0 and period come from a quadratic fit by <span class="citation" data-cites="leonardi2024">Leonardi et al. (<a href="#ref-leonardi2024" role="doc-biblioref">2024</a>)</span>, so they describe the orbit at T0 and need the decay term from the same paper (their Eq. 4) to predict later transits. The archive table does not list that term.</p>
-</section>
-<section id="validation" class="level2">
-<h2 class="anchored" data-anchor-id="validation">Validation</h2>
-<p>The tests inject transits with known times and depths into synthetic light curves, including SPOC-like files with trends, gaps and flagged cadences. They check that the pipeline recovers the injected values within the uncertainties, that an injected decay is detected, and that a constant period is not reported as decay.</p>
-</section>
-<section id="software" class="level2">
-<h2 class="anchored" data-anchor-id="software">Software</h2>
-<div id="2c3750f5" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
-<style type="text/css">
-</style>
-
-<table id="T_2c588" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_2c588_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Package</th>
-<th id="T_2c588_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Version</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_2c588_row0_col0" class="data row0 col0">python</td>
-<td id="T_2c588_row0_col1" class="data row0 col1">3.12.16</td>
+<td id="T_fcc0e_row22_col0" class="data row22 col0">https://lightkurve.github.io/lightkurve/about/citing.html</td>
+<td id="T_fcc0e_row22_col1" class="data row22 col1">2026-12-27</td>
+<td id="T_fcc0e_row22_col2" class="data row22 col2">Requested Lightkurve citation</td>
+<td id="T_fcc0e_row22_col3" class="data row22 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_2c588_row1_col0" class="data row1 col0">lightkurve</td>
-<td id="T_2c588_row1_col1" class="data row1 col1">2.6.0</td>
+<td id="T_fcc0e_row23_col0" class="data row23 col0">https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/</td>
+<td id="T_fcc0e_row23_col1" class="data row23 col1">2026-12-27</td>
+<td id="T_fcc0e_row23_col2" class="data row23 col2">Description of the project; page last updated 14 September 2026</td>
+<td id="T_fcc0e_row23_col3" class="data row23 col3">verified</td>
 </tr>
 <tr class="odd">
-<td id="T_2c588_row2_col0" class="data row2 col0">astropy</td>
-<td id="T_2c588_row2_col1" class="data row2 col1">8.0.3</td>
+<td id="T_fcc0e_row24_col0" class="data row24 col0">https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl</td>
+<td id="T_fcc0e_row24_col1" class="data row24 col1">2026-12-27</td>
+<td id="T_fcc0e_row24_col2" class="data row24 col2">APA 7th edition CSL style (CC BY-SA 3.0), saved as site/apa.csl</td>
+<td id="T_fcc0e_row24_col3" class="data row24 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_2c588_row3_col0" class="data row3 col0">astroquery</td>
-<td id="T_2c588_row3_col1" class="data row3 col1">0.4.12</td>
+<td id="T_fcc0e_row25_col0" class="data row25 col0">https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/A%2BA/600/A30</td>
+<td id="T_fcc0e_row25_col1" class="data row25 col1">2026-12-27</td>
+<td id="T_fcc0e_row25_col2" class="data row25 col2">Nothing used. Published TESS limb-darkening tables were wanted; limb darkening is fitted from the data instead</td>
+<td id="T_fcc0e_row25_col3" class="data row25 col3">unverified: HTTP 404, 'This page is currently unavailable'</td>
 </tr>
 <tr class="odd">
-<td id="T_2c588_row4_col0" class="data row4 col0">numpy</td>
-<td id="T_2c588_row4_col1" class="data row4 col1">2.5.5</td>
+<td id="T_fcc0e_row26_col0" class="data row26 col0">https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_tranmid%2Cpl_tranmiderr1%2Cpl_tsystemref%2Cpl_trandur%2Cpl_trandurerr1%2Crowupdate%2Creleasedate+from+ps+where+default_flag%3D1+and+pl_name%3D%27WASP-12+b%27&amp;format=json</td>
+<td id="T_fcc0e_row26_col1" class="data row26 col1">2026-12-27</td>
+<td id="T_fcc0e_row26_col2" class="data row26 col2">Period 1.091418901 d; T0 2457607.519305 BJD_TDB; reference Leonardi et al. 2024; row update 2025-02-12</td>
+<td id="T_fcc0e_row26_col3" class="data row26 col3">verified</td>
 </tr>
 <tr class="even">
-<td id="T_2c588_row5_col0" class="data row5 col0">pandas</td>
-<td id="T_2c588_row5_col1" class="data row5 col1">2.3.3</td>
-</tr>
-<tr class="odd">
-<td id="T_2c588_row6_col0" class="data row6 col0">matplotlib</td>
-<td id="T_2c588_row6_col1" class="data row6 col1">3.11.2</td>
-</tr>
-<tr class="even">
-<td id="T_2c588_row7_col0" class="data row7 col0">scipy</td>
-<td id="T_2c588_row7_col1" class="data row7 col1">1.18.1</td>
-</tr>
-<tr class="odd">
-<td id="T_2c588_row8_col0" class="data row8 col0">batman-package</td>
-<td id="T_2c588_row8_col1" class="data row8 col1">2.5.3</td>
-</tr>
-<tr class="even">
-<td id="T_2c588_row9_col0" class="data row9 col0">emcee</td>
-<td id="T_2c588_row9_col1" class="data row9 col1">3.1.6</td>
-</tr>
-<tr class="odd">
-<td id="T_2c588_row10_col0" class="data row10 col0">plotly</td>
-<td id="T_2c588_row10_col1" class="data row10 col1">7.3.0</td>
+<td id="T_fcc0e_row27_col0" class="data row27 col0">https://mast.stsci.edu/api/v0/invoke</td>
+<td id="T_fcc0e_row27_col1" class="data row27 col1">2026-12-27</td>
+<td id="T_fcc0e_row27_col2" class="data row27 col2">SPOC light curve sectors for TIC 86396382: [20, 43, 44, 45, 71, 72]</td>
+<td id="T_fcc0e_row27_col3" class="data row27 col3">verified</td>
 </tr>
 </tbody>
 </table>
@@ -601,6 +500,9 @@ div.csl-indent {
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-christiansen2025" class="csl-entry" role="listitem">
+Christiansen, J. L., McElroy, D. L., Harbut, M., Ciardi, D. R., Crane, M., Good, J., Hardegree-Ullman, K. K., Kesseli, A. Y., Lund, M. B., Lynn, M., Muthiar, A., Nilsson, R., Oluyide, T., Papin, M., Rivera, A., Swain, M., Susemiehl, N. D., Tam, R., van Eyken, J., &amp; Beichman, C. (2025). The NASA Exoplanet Archive and Exoplanet Follow-up Observing Program: Data, tools, and usage. <em>The Planetary Science Journal</em>, <em>6</em>(8), Article 186. <a href="https://doi.org/10.3847/PSJ/ade3c2">https://doi.org/10.3847/PSJ/ade3c2</a>
+</div>
 <div id="ref-collins2017" class="csl-entry" role="listitem">
 Collins, K. A., Kielkopf, J. F., &amp; Stassun, K. G. (2017). Transit timing variation measurements of WASP-12b and Qatar-1b: No evidence of additional planets. <em>The Astronomical Journal</em>, <em>153</em>(2), Article 78. <a href="https://doi.org/10.3847/1538-3881/153/2/78">https://doi.org/10.3847/1538-3881/153/2/78</a>
 </div>
@@ -615,6 +517,39 @@ Kreidberg, L. (2015). batman: BAsic Transit Model cAlculatioN in Python. <em>Pub
 </div>
 <div id="ref-leonardi2024" class="csl-entry" role="listitem">
 Leonardi, P., Nascimbeni, V., Granata, V., Malavolta, L., Borsato, L., Biazzo, K., Lanza, A. F., Desidera, S., Piotto, G., Nardiello, D., Damasso, M., Cunial, A., &amp; Bedin, L. R. (2024). TASTE V. A new ground-based investigation of orbital decay in the ultra-hot Jupiter WASP-12b. <em>Astronomy &amp; Astrophysics</em>, <em>686</em>, Article A84. <a href="https://doi.org/10.1051/0004-6361/202348363">https://doi.org/10.1051/0004-6361/202348363</a>
+</div>
+<div id="ref-lightkurve" class="csl-entry" role="listitem">
+Lightkurve Developers. (n.d.). <em>Citing Lightkurve &amp; its dependencies</em>. Lightkurve. Retrieved December 27, 2026, from <a href="https://lightkurve.github.io/lightkurve/about/citing.html">https://lightkurve.github.io/lightkurve/about/citing.html</a>
+</div>
+<div id="ref-mast-policy" class="csl-entry" role="listitem">
+Mikulski Archive for Space Telescopes. (n.d.-a). <em>MAST data use policy</em>. Space Telescope Science Institute. Retrieved December 27, 2026, from <a href="https://archive.stsci.edu/publishing/data-use">https://archive.stsci.edu/publishing/data-use</a>
+</div>
+<div id="ref-mast-ack" class="csl-entry" role="listitem">
+Mikulski Archive for Space Telescopes. (n.d.-b). <em>Mission acknowledgements</em>. Space Telescope Science Institute. Retrieved December 27, 2026, from <a href="https://archive.stsci.edu/publishing/mission-acknowledgements">https://archive.stsci.edu/publishing/mission-acknowledgements</a>
+</div>
+<div id="ref-exoplanet-watch" class="csl-entry" role="listitem">
+NASA. (2026, September 14). <em>Exoplanet Watch overview</em>. NASA Science. Retrieved December 27, 2026, from <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/">https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/</a>
+</div>
+<div id="ref-nea-ack" class="csl-entry" role="listitem">
+NASA Exoplanet Archive. (2025, August 13). <em>Acknowledging the NASA Exoplanet Archive in publications</em>. Retrieved December 27, 2026, from <a href="https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</a>
+</div>
+<div id="ref-nea-tap" class="csl-entry" role="listitem">
+NASA Exoplanet Archive. (2026, July 24). <em>Retrieving Exoplanet Archive data with Table Access Protocol</em>. Retrieved December 27, 2026, from <a href="https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html">https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html</a>
+</div>
+<div id="ref-nea-ps" class="csl-entry" role="listitem">
+NASA Exoplanet Science Institute. (2020). <em>Planetary systems table</em>. NASA Exoplanet Archive. Retrieved December 27, 2026, from <a href="https://doi.org/10.26133/NEA12">https://doi.org/10.26133/NEA12</a>
+</div>
+<div id="ref-mast-tess" class="csl-entry" role="listitem">
+TESS Team. (2021). <em>TESS light curves - all sectors</em>. Mikulski Archive for Space Telescopes. Retrieved December 27, 2026, from <a href="https://doi.org/10.17909/t9-nmc8-f686">https://doi.org/10.17909/t9-nmc8-f686</a>
+</div>
+<div id="ref-turner2021" class="csl-entry" role="listitem">
+Turner, J. D., Ridden-Harper, A., &amp; Jayawardhana, R. (2021). Decaying orbit of the hot Jupiter WASP-12b: Confirmation with TESS observations. <em>The Astronomical Journal</em>, <em>161</em>(2), Article 72. <a href="https://doi.org/10.3847/1538-3881/abd178">https://doi.org/10.3847/1538-3881/abd178</a>
+</div>
+<div id="ref-wong2022" class="csl-entry" role="listitem">
+Wong, I., Shporer, A., Vissapragada, S., Greklek-McKeon, M., Knutson, H. A., Winn, J. N., &amp; Benneke, B. (2022). TESS revisits WASP-12: Updated orbital decay rate and constraints on atmospheric variability. <em>The Astronomical Journal</em>, <em>163</em>(4), Article 175. <a href="https://doi.org/10.3847/1538-3881/ac5680">https://doi.org/10.3847/1538-3881/ac5680</a>
+</div>
+<div id="ref-yee2020" class="csl-entry" role="listitem">
+Yee, S. W., Winn, J. N., Knutson, H. A., Patra, K. C., Vissapragada, S., Zhang, M. M., Holman, M. J., Shporer, A., &amp; Wright, J. T. (2020). The orbit of WASP-12b is decaying. <em>The Astrophysical Journal Letters</em>, <em>888</em>(1), Article L5. <a href="https://doi.org/10.3847/2041-8213/ab5c16">https://doi.org/10.3847/2041-8213/ab5c16</a>
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
