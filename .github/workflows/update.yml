@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  analisar:
+  analyze:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -69,9 +69,9 @@ jobs:
           gh pr create --base main --head "$BRANCH" \
             --title "Update results for ${BRANCH#update/}" --body-file "$REPORT"
 
-  publicar:
-    needs: analisar
-    if: needs.analisar.outputs.changed == 'true'
+  publish:
+    needs: analyze
+    if: needs.analyze.outputs.changed == 'true'
     runs-on: ubuntu-latest
     # Approve this job only after the pull request is merged.
     environment: publicacao
@@ -86,7 +86,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          BRANCH: ${{ needs.analisar.outputs.branch }}
+          BRANCH: ${{ needs.analyze.outputs.branch }}
         run: |
           state=$(gh pr view "$BRANCH" --json state --jq .state)
           if [ "$state" != "MERGED" ]; then
