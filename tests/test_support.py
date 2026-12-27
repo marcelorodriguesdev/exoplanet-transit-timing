@@ -16,6 +16,7 @@ from src.site import (
     literature_table,
     load_site_data,
     metric_cards,
+    reference_dates_table,
     result_markdown,
     sector_residual_table,
     settings_table,
@@ -23,6 +24,7 @@ from src.site import (
     skipped_table,
     software_table,
     sortable_times_table,
+    timing_error_table,
 )
 
 ENTRIES = [
@@ -122,6 +124,8 @@ def test_site_tables(data):
     assert sortable_times_table(data["times"]).count("<tr>") == n_transits + 1
     assert len(literature_table(fit)) == len(fit["literature"]) + 1
     assert sector_residual_table(fit)["Transits"].sum() == n_transits
+    assert len(timing_error_table(data)) == 4
+    assert reference_dates_table()["Last access"].str.match(r"\d{4}-\d\d-\d\d").all()
     sectors = data_table(metadata["data"], data["inventory"])
     assert sectors["Transits fitted"].sum() == n_transits
     skipped = skipped_table(data["inventory"])

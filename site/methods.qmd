@@ -59,7 +59,22 @@ site.settings_table(
 ).style.hide(axis="index")
 ```
 
-The reported time is the posterior median. The uncertainty is half the width of the central 68.27% interval. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in `transit_times.csv`.
+The reported time is the posterior median. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in `transit_times.csv`.
+
+## How the timing error is calculated
+
+The error of each mid-transit time comes from the MCMC chain of that transit, after burn-in. It is half the width of the interval that holds the central 68.27% of the samples. The radius ratio, the baseline and the error scale are free in the same fit, so their uncertainty is included.
+
+Two other estimates check the size of this error:
+
+- **Scatter.** The standard deviation of the measured times around the fitted parabola. It does not use the reported errors.
+- **Prediction.** The Fisher-matrix error for one complete transit, from the median flux error, the 120 s cadence and the fitted transit shape. It assumes white noise and does not use MCMC.
+
+```{python}
+site.timing_error_table(data).style.hide(axis="index")
+```
+
+If the reported errors were much too small, the scatter would be much larger than the posterior error. These values apply to single transits. They do not include the uncertainty of the published ephemeris or noise that is common to a whole sector (see [Residuals by sector](analysis.qmd#residuals-by-sector)).
 
 ## Convergence
 

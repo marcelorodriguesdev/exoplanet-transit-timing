@@ -13,6 +13,7 @@ from src.oc import (
     ephemeris_from_fit,
     evaluate_polynomial,
     fit_polynomial,
+    residual_scatter_minutes,
 )
 
 PERIOD, T0 = 1.0914, 2457000.0
@@ -107,3 +108,15 @@ def test_compare_with_literature():
 def test_conclusion_text():
     settings = load_analysis()["oc"]
     assert "support a detection" in conclusion_text(True, 5.0, 20.0, settings)
+
+
+def test_residual_scatter_matches_the_injected_noise():
+    error_days = 3e-4
+    table = add_oc_columns(
+        simulate(-300.0, error_days, np.random.default_rng(6)), PERIOD, T0
+    )
+    fit = fit_polynomial(
+        table["epoch"], table["oc_minutes"], table["oc_error_minutes"], 2
+    )
+    scatter = residual_scatter_minutes(table, fit)
+    assert scatter == pytest.approx(error_days * 1440, rel=0.2)

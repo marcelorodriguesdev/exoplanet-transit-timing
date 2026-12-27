@@ -166,6 +166,28 @@ def evaluate_polynomial(fit: dict[str, Any], epoch: np.ndarray) -> np.ndarray:
     return np.polynomial.polynomial.polyval(centred, fit["coefficients"])
 
 
+def residual_scatter_minutes(table: pd.DataFrame, fit: dict[str, Any]) -> float:
+    """Measure the scatter of O-C around a polynomial fit.
+
+    The value uses only the measured times, not their reported errors. It is
+    an independent check of the size of those errors.
+
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        Output of `add_oc_columns`.
+    fit : dict
+        Output of `fit_polynomial`.
+
+    Returns
+    -------
+    float
+        Standard deviation in minutes, corrected for the fitted parameters.
+    """
+    residual = table["oc_minutes"] - evaluate_polynomial(fit, table["epoch"])
+    return float(np.sqrt(np.sum(residual**2) / fit["dof"]))
+
+
 def ephemeris_from_fit(
     fit: dict[str, Any], period: float, t0: float
 ) -> dict[str, float]:

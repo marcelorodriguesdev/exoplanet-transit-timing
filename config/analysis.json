@@ -25,7 +25,8 @@
     "supersample_factor": 3,
     "fold_bin_minutes": 4.0,
     "eccentricity": 0.0,
-    "omega_degrees": 90.0
+    "omega_degrees": 90.0,
+    "derivative_steps": [2e-5, 1e-4, 1e-3, 1e-3]
   },
   "priors": {
     "time_offset_minutes": [-60.0, 60.0],
