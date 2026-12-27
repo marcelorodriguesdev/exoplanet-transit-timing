@@ -78,13 +78,15 @@ The first job uses short MCMC chains (`TRANSIT_MCMC_PROFILE=ci`), which are too 
 
 Do these steps once on GitHub:
 
-1. **Settings > Environments > publicacao > Required reviewers:** add the repository owner. Without this rule, `publicar` does not wait for anyone.
+1. **Settings > Environments > publicacao > Required reviewers:** add the repository owner. Without this rule, both workflows publish without waiting for anyone.
 2. **Settings > Branches:** add a rule on `main` that requires 1 approved pull request before merge.
 3. **Settings > Notifications:** choose to receive workflow emails only on failure, if you prefer.
 4. **Settings > Actions > General:** select "Allow GitHub Actions to create and approve pull requests". Without it, `analisar` cannot open the pull request.
 5. **First publication:** run `quarto publish gh-pages site` once on your computer. The [Quarto action](https://github.com/quarto-dev/quarto-actions/tree/main/publish) requires this to create the `gh-pages` branch.
 
-`publish.yml` publishes on every push to `main`, and a merge is a push. A merged update is therefore published at once, before anyone approves `publicar`. To make the approval the only gate, add `environment: publicacao` to the `publish` job in `publish.yml`.
+`publish.yml` starts on every push to `main`, runs the checks, and then waits for approval in the same `publicacao` environment. Nothing is published until the reviewer approves. The approval depends on step 1, so do that step before the first push to `main`.
+
+A merged update starts `publish.yml` too, so two approvals wait: that one and `publicar`. Approve one and reject the other. Both publish the same `main`.
 
 ## Sources
 

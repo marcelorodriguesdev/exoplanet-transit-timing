@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gh-pages
+  group: publish-main
   cancel-in-progress: false
 
 jobs:
@@ -28,6 +28,8 @@ jobs:
   publish:
     needs: check
     runs-on: ubuntu-latest
+    # Waits for the required reviewer of this environment.
+    environment: publicacao
     permissions:
       contents: write
     steps:
