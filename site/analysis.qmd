@@ -24,7 +24,7 @@ HTML(site.metric_cards(data["fit"], target))
 ## O−C diagram
 
 ```{python}
-figures.oc_figure(data["times"], data["fit"])
+figures.oc_figure(data["times"], data["fit"], target)
 ```
 
 ```{python}
@@ -70,7 +70,7 @@ from IPython.display import display
 columns = load_analysis()["site"]["gallery_columns"]
 for sector in sorted(data["times"]["sector"].unique()):
     display(Markdown(f"### Sector {sector}"))
-    display(figures.transit_gallery(data["windows"], sector, columns))
+    display(figures.transit_gallery(data["windows"], sector, columns, target))
 ```
 
 :::

@@ -100,19 +100,19 @@ def test_sectors_to_process():
 def test_figures(data, tmp_path):
     curves = oc_curves(data["times"], data["fit"])
     assert {"linear", "quadratic", "published"} <= set(curves)
-    figure = oc_figure(data["times"], data["fit"])
+    figure = oc_figure(data["times"], data["fit"], load_target())
     assert len(figure.data[0].x) == data["fit"]["n_transits"]
     sector = int(data["times"]["sector"].iloc[0])
-    gallery = transit_gallery(data["windows"], sector, 4)
+    gallery = transit_gallery(data["windows"], sector, 4, load_target())
     assert len(gallery.data) == 2 * (data["times"]["sector"] == sector).sum()
-    save_oc_png(data["times"], data["fit"], tmp_path / "oc.png")
+    save_oc_png(data["times"], data["fit"], load_target(), tmp_path / "oc.png")
     assert (tmp_path / "oc.png").stat().st_size > 10000
 
 
 def test_figure_without_published_decay(data):
     fit = {**data["fit"], "published_ephemeris": None}
     assert "published" not in oc_curves(data["times"], fit)
-    assert len(oc_figure(data["times"], fit).data) == 3
+    assert len(oc_figure(data["times"], fit, load_target()).data) == 3
     assert result_markdown(fit) == fit["conclusion"]
 
 

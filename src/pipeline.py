@@ -198,7 +198,7 @@ def write_results(measured: dict[str, Any], root: Path) -> dict[str, Any]:
     )
     save_json(results / "transit_shape.json", measured["shape"])
     save_json(results / "oc_fit.json", fit)
-    save_oc_png(table, fit, results / "oc_diagram.png")
+    save_oc_png(table, fit, target, results / "oc_diagram.png")
     save_json(
         results / "run_metadata.json",
         build_metadata(measured["files"], target, analysis),
