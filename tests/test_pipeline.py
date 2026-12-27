@@ -28,13 +28,13 @@ from tests.conftest import VALUES, write_spoc_file
 
 DAY = date(2030, 1, 2)
 OFFSETS = np.array([0.0, 2.0, -3.0])
-QUICK_MCMC = {"walkers": 12, "steps": 200, "burn_in": 100, "shape_steps": 300}
+QUICK_MCMC = {"walkers": 16, "steps": 200, "burn_in": 100, "shape_steps": 300}
 
 
-@pytest.fixture
-def project(tmp_path, monkeypatch):
+@pytest.fixture(scope="module")
+def processed_project(tmp_path_factory):
     """Small repository with one processed sector and one waiting sector."""
-    monkeypatch.setenv("TRANSIT_MCMC_PROFILE", "ci")
+    tmp_path = tmp_path_factory.mktemp("project")
     shutil.copytree(ROOT / "config", tmp_path / "config")
     shutil.copytree(ROOT / "references", tmp_path / "references")
     analysis = load_json(tmp_path / "config" / "analysis.json")
@@ -52,8 +52,21 @@ def project(tmp_path, monkeypatch):
     for sector, start in ((7, 109.45), (8, 119.35)):
         _, truth = write_spoc_file(raw, sector, 2458800.3 + start, 4.4, OFFSETS, rng)
         injected |= truth
-    write_results(measure_sectors([7], tmp_path, 4, reuse_shape=False), tmp_path)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("TRANSIT_MCMC_PROFILE", "ci")
+        measured = measure_sectors([7], tmp_path, 4, reuse_shape=False)
+        write_results(measured, tmp_path)
     return tmp_path, injected
+
+
+@pytest.fixture
+def project(processed_project, tmp_path, monkeypatch):
+    """Private copy of the processed repository for one test."""
+    source, injected = processed_project
+    monkeypatch.setenv("TRANSIT_MCMC_PROFILE", "ci")
+    root = tmp_path / "repository"
+    shutil.copytree(source, root)
+    return root, injected
 
 
 def archive_answer(**changes):

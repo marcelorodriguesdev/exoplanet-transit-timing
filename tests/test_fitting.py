@@ -66,7 +66,7 @@ def test_recovers_times_through_cleaning(spoc_file, values, shape, analysis):
 
 def test_fit_is_reproducible(shape, analysis):
     window = make_window(2.0, 0.118, np.random.default_rng(5))
-    analysis["mcmc"] = {"walkers": 12, "steps": 200, "burn_in": 50}
+    analysis["mcmc"] |= {"walkers": 12, "steps": 200, "burn_in": 50}
     first, _ = fit_mid_transit_time(window, 3, 0.0, shape, 1.1, analysis)
     second, _ = fit_mid_transit_time(window, 3, 0.0, shape, 1.1, analysis)
     assert first == second
