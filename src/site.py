@@ -313,8 +313,8 @@ def convergence_table(times: pd.DataFrame, shape: dict[str, Any]) -> pd.DataFram
             {
                 "Fit": "Individual transits",
                 "Converged": f"{converged} of {len(times)}",
-                "Shortest chain (autocorrelation times)": round(
-                    times["chain_length_in_tau"].min(), 1
+                "Shortest chain (autocorrelation times)": (
+                    f"{times['chain_length_in_tau'].min():.1f}"
                 ),
                 "Acceptance fraction": f"{times['acceptance_fraction'].min():.2f} to "
                 f"{times['acceptance_fraction'].max():.2f}",
@@ -322,8 +322,8 @@ def convergence_table(times: pd.DataFrame, shape: dict[str, Any]) -> pd.DataFram
             {
                 "Fit": "Folded transit shape",
                 "Converged": "1 of 1" if folded["converged"] else "0 of 1",
-                "Shortest chain (autocorrelation times)": round(
-                    folded["chain_length_in_tau"], 1
+                "Shortest chain (autocorrelation times)": (
+                    f"{folded['chain_length_in_tau']:.1f}"
                 ),
                 "Acceptance fraction": f"{folded['acceptance_fraction']:.2f}",
             },

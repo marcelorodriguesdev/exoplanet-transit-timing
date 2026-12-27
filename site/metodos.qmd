@@ -1,0 +1,92 @@
+---
+title: "Methods"
+---
+
+```{python}
+#| include: false
+import sys
+
+sys.path.insert(0, "..")
+
+from IPython.display import Markdown
+
+from src import site
+from src.config import load_target
+
+data = site.load_site_data()
+target = load_target()
+```
+
+## Pipeline
+
+The command `python -m src.run_all` runs every step below, from download to figures. The tables on this page are read from the stored run, not typed by hand.
+
+1. **Select.** Read all cadences, remove NaNs, keep only `quality == 0`, and divide by the median.
+2. **Mask.** Flag the predicted transits with `create_transit_mask`. The mask is a little longer than the transit, to protect ingress and egress.
+3. **Detrend.** Run `flatten` with that mask, so the transits do not influence the trend and are not removed.
+4. **Cut.** Take a window of ±1.5 transit durations around each predicted transit. Skip windows with poor coverage overall, at ingress or at egress.
+5. **Fit the shape.** Fold all windows and fit one average transit.
+6. **Fit each time.** Keep that shape fixed and fit every transit separately.
+7. **Compare.** Compute O−C and fit a line and a parabola.
+
+```{python}
+site.settings_table(
+    data["metadata"]["analysis"], ["download", "cleaning", "window"]
+).style.hide(axis="index")
+```
+
+## Time system
+
+SPOC files give barycentric time in TDB with an offset stored in the header. The code checks the time system and adds the offset, which gives BJD_TDB. The published T0 is also in BJD_TDB.
+
+## Transit model
+
+The model is `batman` [@kreidberg2015] with a circular orbit and quadratic limb darkening, multiplied by a straight baseline. It is averaged over the exposure time.
+
+The folded fit has Gaussian priors on the scaled semi-major axis and the impact parameter, from @collins2017. Limb darkening is free and uses the parameters of @kipping2013. The published TESS limb-darkening tables at VizieR could not be used, because the service returned HTTP 404 on December 27, 2026.
+
+```{python}
+site.shape_table(data["shape"]).style.hide(axis="index")
+```
+
+## Sampling and priors
+
+Each transit fit has five free parameters: mid-transit time, planet-to-star radius ratio, baseline level, baseline slope, and a factor that scales the flux errors. All five have uniform priors within the limits below. The scale factor is sampled in natural logarithm. The posterior is sampled with `emcee` [@foremanmackey2013].
+
+```{python}
+site.settings_table(
+    data["metadata"]["analysis"], ["priors", "mcmc", "convergence", "model"]
+).style.hide(axis="index")
+```
+
+The reported time is the posterior median. The uncertainty is half the width of the central 68.27% interval. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in `transit_times.csv`.
+
+## Convergence
+
+A chain counts as converged when its length after burn-in is at least the required number of autocorrelation times and the acceptance fraction is inside the limits above.
+
+```{python}
+site.convergence_table(data["times"], data["shape"]).style.hide(axis="index")
+```
+
+## Line, parabola and decision rule
+
+Both curves are weighted least-squares fits to O−C against epoch. When the reduced chi-square is above 1, the coefficient errors are multiplied by its square root. The quadratic coefficient gives the period change per orbit, which is converted to milliseconds per year.
+
+The data count as supporting orbital decay only if the period derivative is negative and both thresholds below are met. They are set in the configuration file.
+
+```{python}
+site.settings_table(data["metadata"]["analysis"], ["oc"]).style.hide(axis="index")
+```
+
+A second check has no free parameters. The archive T0 and period come from a quadratic fit by @leonardi2024, so they describe the orbit at T0 and need the decay term from the same paper (their Eq. 4) to predict later transits. The archive table does not list that term.
+
+## Validation
+
+The tests inject transits with known times and depths into synthetic light curves, including SPOC-like files with trends, gaps and flagged cadences. They check that the pipeline recovers the injected values within the uncertainties, that an injected decay is detected, and that a constant period is not reported as decay.
+
+## Software
+
+```{python}
+site.software_table(data["metadata"]).style.hide(axis="index")
+```

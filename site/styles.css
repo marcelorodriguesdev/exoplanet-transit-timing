@@ -1,0 +1,48 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+.metric {
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+.metric-label,
+.metric-note {
+  color: #595959;
+  font-size: 0.85rem;
+}
+.metric-value {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.table-scroll {
+  max-height: 32rem;
+  overflow: auto;
+}
+table.sortable {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+table.sortable th {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+}
+table.sortable th button {
+  border: 0;
+  background: none;
+  font-weight: 600;
+  padding: 0.25rem;
+}
+table.sortable th[aria-sort="ascending"] button::after {
+  content: " ▲";
+}
+table.sortable th[aria-sort="descending"] button::after {
+  content: " ▼";
+}
+table.sortable td {
+  padding: 0.2rem 0.5rem;
+}

@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "WASP-12 b transit timing"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Result
+      - href: analise.qmd
+        text: Analysis
+      - href: metodos.qmd
+        text: Methods
+      - href: dados_e_citacao.qmd
+        text: Data and citation
+
+lang: en
+bibliography: ../references/references.json
+csl: apa.csl
+link-citations: true
+reference-section-title: References
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

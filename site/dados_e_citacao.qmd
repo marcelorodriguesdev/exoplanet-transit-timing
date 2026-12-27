@@ -1,0 +1,67 @@
+---
+title: "Data and citation"
+nocite: |
+  @*
+---
+
+```{python}
+#| include: false
+import sys
+
+sys.path.insert(0, "..")
+
+from IPython.display import Markdown
+
+from src import site
+from src.config import load_target
+
+data = site.load_site_data()
+target = load_target()
+```
+
+## Data
+
+The light curves are SPOC products for the TESS mission, from the Mikulski Archive for Space Telescopes [@mast-tess].
+
+```{python}
+site.data_table(data["metadata"]["data"], data["inventory"]).style.hide(axis="index")
+```
+
+```{python}
+Markdown(data["metadata"]["analysis"]["download"]["flux_column_reason"])
+```
+
+The raw files are not in the repository. The pipeline downloads them, and `data/manifest.json` stores their names and SHA-256 checksums.
+
+MAST states that most of its data are in the public domain under CC0, and that users are expected to acknowledge the mission [@mast-policy]. The MIT license of this repository covers the code only.
+
+## Limitations
+
+- **Short baseline.** The TESS sectors used here cover about four years. Published studies combine more than a decade of transits.
+- **One telescope.** Occultation times and radial velocities are not analysed. This work cannot separate orbital decay from other causes of a period change, such as apsidal precession.
+- **Shared data.** The published ephemeris already includes some TESS transits, so the agreement with it is not a fully independent test.
+- **Fixed shape.** All transits share one shape. Uncertainty in that shape is not added to the timing errors. The model is symmetric, so the effect on mid-transit times should be small.
+- **White noise.** The error scale absorbs extra scatter, but correlated noise inside a window is not modelled.
+- **Limb darkening.** It was fitted from the data and not compared with published tables, because VizieR was unavailable.
+
+## Acknowledgements
+
+TESS, copied from the MAST page [@mast-ack], accessed on December 27, 2026 (<https://archive.stsci.edu/publishing/mission-acknowledgements>):
+
+> This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555.
+
+NASA Exoplanet Archive, copied from its page [@nea-ack], accessed on December 27, 2026 (<https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html>):
+
+> This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.
+
+Lightkurve asks for this citation [@lightkurve]:
+
+> This research made use of Lightkurve, a Python package for Kepler and TESS data analysis (Lightkurve Collaboration, 2018).
+
+## Access log
+
+Every external source that was opened, with its date and status.
+
+```{python}
+data["access_log"].style.hide(axis="index")
+```

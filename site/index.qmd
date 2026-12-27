@@ -1,0 +1,42 @@
+---
+title: "Transit timing of WASP-12 b with TESS"
+---
+
+```{python}
+#| include: false
+import sys
+
+sys.path.insert(0, "..")
+
+from IPython.display import HTML, Markdown
+
+from src import figures, site
+from src.config import load_target
+
+data = site.load_site_data()
+target = load_target()
+```
+
+WASP-12 b is a hot Jupiter that passes in front of its star about once every 1.09 days. This project measures when each transit happens in public TESS light curves and compares it with the published prediction. The difference is called O−C: observed minus calculated.
+
+The orbit of WASP-12 b is already known to be shrinking [@yee2020; @turner2021; @wong2022; @leonardi2024]. This site makes no discovery claim. It checks what an independent, reproducible measurement of the TESS data shows. NASA's Exoplanet Watch project collects transit observations from volunteers [@exoplanet-watch], and mid-transit times are the same kind of measurement.
+
+## Result
+
+```{python}
+Markdown(site.result_markdown(data["fit"]))
+```
+
+```{python}
+figures.oc_figure(data["times"], data["fit"])
+```
+
+Zero is the published T0 and period with no decay term. Points below zero are transits that arrive early. The dotted curve is the published decay, drawn without any fit to these points.
+
+## Target
+
+```{python}
+HTML(site.metric_cards(data["fit"], target))
+```
+
+The published values are the default parameter set of the NASA Exoplanet Archive [@nea-ps], which comes from @leonardi2024.

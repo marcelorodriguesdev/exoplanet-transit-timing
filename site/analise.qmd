@@ -1,0 +1,84 @@
+---
+title: "Analysis"
+---
+
+```{python}
+#| include: false
+import sys
+
+sys.path.insert(0, "..")
+
+from IPython.display import HTML, Markdown
+
+from src import figures, site
+from src.config import load_analysis, load_target
+
+data = site.load_site_data()
+target = load_target()
+```
+
+```{python}
+HTML(site.metric_cards(data["fit"], target))
+```
+
+## O−C diagram
+
+```{python}
+figures.oc_figure(data["times"], data["fit"])
+```
+
+```{python}
+Markdown(site.result_markdown(data["fit"]))
+```
+
+## Comparison with published decay rates
+
+```{python}
+site.literature_table(data["fit"]).style.hide(axis="index")
+```
+
+The published rates use many more years of data than this analysis. @turner2021, @wong2022 and @leonardi2024 also include TESS transits, so these comparisons are not fully independent.
+
+## Residuals by sector
+
+Mean difference between the measured times and the published decaying ephemeris. The errors include measurement noise only, not the uncertainty of the ephemeris.
+
+```{python}
+site.sector_residual_table(data["fit"]).style.hide(axis="index")
+```
+
+The sector means scatter more than these errors alone predict. Noise that is correlated within a sector is a possible reason. It was not modelled here.
+
+## Transit times
+
+Select a column title to sort.
+
+```{python}
+HTML(site.sortable_times_table(data["times"]))
+```
+
+## Transit gallery
+
+Each panel is one transit. Points are TESS data averaged in short bins for display. The fits use the original 120 s data.
+
+::: {.panel-tabset}
+
+```{python}
+#| output: asis
+from IPython.display import display
+
+columns = load_analysis()["site"]["gallery_columns"]
+for sector in sorted(data["times"]["sector"].unique()):
+    display(Markdown(f"### Sector {sector}"))
+    display(figures.transit_gallery(data["windows"], sector, columns))
+```
+
+:::
+
+## Transits that were not fitted
+
+These predicted transits fall in data gaps or have too few good cadences.
+
+```{python}
+site.skipped_table(data["inventory"]).style.hide(axis="index")
+```
