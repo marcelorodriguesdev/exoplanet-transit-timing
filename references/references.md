@@ -26,9 +26,9 @@ NASA Exoplanet Archive. (2025, August 13). *Acknowledging the NASA Exoplanet Arc
 
 NASA Exoplanet Archive. (2026, July 24). *Retrieving Exoplanet Archive data with Table Access Protocol*. Retrieved December 27, 2026, from <https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html>
 
-NASA Exoplanet Science Institute. (n.d.). *Planetary systems table*. NASA Exoplanet Archive. Retrieved December 27, 2026, from <https://doi.org/10.26133/NEA12>
+NASA Exoplanet Science Institute. (2020). *Planetary systems table*. NASA Exoplanet Archive. Retrieved December 27, 2026, from <https://doi.org/10.26133/NEA12>
 
-TESS Team. (n.d.). *TESS light curves - all sectors*. Mikulski Archive for Space Telescopes. Retrieved December 27, 2026, from <https://doi.org/10.17909/t9-nmc8-f686>
+TESS Team. (2021). *TESS light curves - all sectors*. Mikulski Archive for Space Telescopes. Retrieved December 27, 2026, from <https://doi.org/10.17909/t9-nmc8-f686>
 
 Turner, J. D., Ridden-Harper, A., & Jayawardhana, R. (2021). Decaying orbit of the hot Jupiter WASP-12b: Confirmation with TESS observations. *The Astronomical Journal*, *161*(2), Article 72. <https://doi.org/10.3847/1538-3881/abd178>
 
