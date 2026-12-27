@@ -46,3 +46,10 @@ table.sortable th[aria-sort="descending"] button::after {
 table.sortable td {
   padding: 0.2rem 0.5rem;
 }
+/* The transit panels need this width. Narrow screens scroll sideways. */
+.panel-tabset .tab-pane {
+  overflow-x: auto;
+}
+.panel-tabset .js-plotly-plot {
+  min-width: 640px;
+}
