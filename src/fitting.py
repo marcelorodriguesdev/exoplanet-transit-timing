@@ -560,6 +560,51 @@ def fit_mid_transit_time(
     return result, fitted
 
 
+def expected_timing_error(
+    shape: dict[str, float],
+    period: float,
+    duration: float,
+    flux_error: float,
+    analysis: dict[str, Any],
+) -> float:
+    """Predict the timing error of one complete transit from the flux noise.
+
+    This is the Fisher-matrix estimate for white noise, with the mid-transit
+    time, the radius ratio and the linear baseline free. It does not use MCMC.
+
+    Parameters
+    ----------
+    shape : dict
+        Transit shape.
+    period, duration : float
+        Orbital period and transit duration in days.
+    flux_error : float
+        Uncertainty of one cadence (dimensionless flux).
+    analysis : dict
+        Analysis configuration.
+
+    Returns
+    -------
+    float
+        Standard deviation of the mid-transit time in days.
+    """
+    cadence = analysis["download"]["exptime_seconds"] / SECONDS_PER_DAY
+    half_width = analysis["window"]["half_width_durations"] * duration
+    time = np.arange(-half_width, half_width, cadence)
+    params, model = make_model(time, shape, period, analysis["model"], cadence)
+    centre = np.array([0.0, shape["radius_ratio"], 1.0, 0.0])
+    steps = analysis["model"]["derivative_steps"]
+    columns = []
+    for index, step in enumerate(steps):
+        shift = np.zeros(len(centre))
+        shift[index] = step
+        upper = transit_flux(centre + shift, time, params, model)
+        lower = transit_flux(centre - shift, time, params, model)
+        columns.append((upper - lower) / (2.0 * step))
+    design = np.column_stack(columns) / flux_error
+    return float(np.sqrt(np.linalg.inv(design.T @ design)[0, 0]))
+
+
 def fit_all_transits(
     jobs: list[tuple[pd.DataFrame, int, float]],
     shape: dict[str, float],

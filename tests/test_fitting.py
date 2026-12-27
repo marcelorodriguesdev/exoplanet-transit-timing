@@ -6,6 +6,7 @@ from src.cleaning import clean_sector
 from src.fitting import (
     bin_light_curve,
     cut_window,
+    expected_timing_error,
     fit_all_transits,
     fit_mid_transit_time,
     fit_transit_shape,
@@ -153,3 +154,12 @@ def test_bin_light_curve():
     binned = bin_light_curve(window, 1.0)
     assert binned["flux"].tolist() == [2.0, 5.0]
     assert binned["flux_err"].tolist() == pytest.approx([0.25, 0.1])
+
+
+def test_expected_timing_error_matches_mcmc(shape, analysis):
+    window = make_window(0.0, 0.118, np.random.default_rng(12))
+    result, _ = fit_mid_transit_time(window, 1, 0.0, shape, 1.1, analysis)
+    expected = expected_timing_error(shape, 1.1, 0.125, NOISE, analysis)
+    assert result["uncertainty_days"] == pytest.approx(expected, rel=0.2)
+    doubled = expected_timing_error(shape, 1.1, 0.125, 2 * NOISE, analysis)
+    assert doubled == pytest.approx(2 * expected)

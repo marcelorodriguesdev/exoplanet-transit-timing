@@ -8,7 +8,10 @@ from typing import Any
 
 import pandas as pd
 
-from src.config import ROOT, load_json, target_values
+from src.config import ROOT, load_analysis, load_json, load_target, target_values
+from src.fitting import MINUTES_PER_DAY, SECONDS_PER_DAY, expected_timing_error
+from src.oc import residual_scatter_minutes
+from src.references import access_dates
 
 SORT_SCRIPT = """
 <script>
@@ -210,6 +213,75 @@ def literature_table(fit: dict[str, Any]) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def timing_error_table(data: dict[str, Any], root: Path = ROOT) -> pd.DataFrame:
+    """Compare the reported timing error with two independent estimates.
+
+    Parameters
+    ----------
+    data : dict
+        Output of `load_site_data`.
+    root : Path
+        Repository root.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Timing errors in seconds.
+    """
+    analysis = load_analysis(root)
+    values = target_values(load_target(root))
+    seconds = data["times"]["oc_error_minutes"] * 60.0
+    scatter = residual_scatter_minutes(data["times"], data["fit"]["quadratic"])
+    bin_days = analysis["site"]["gallery_bin_minutes"] / MINUTES_PER_DAY
+    cadence_days = analysis["download"]["exptime_seconds"] / SECONDS_PER_DAY
+    # The stored windows are binned, so undo the averaging of the flux error.
+    flux_error = data["windows"]["flux_err"].median() * (bin_days / cadence_days) ** 0.5
+    predicted = expected_timing_error(
+        data["shape"]["values"],
+        values["period"],
+        values["duration"],
+        flux_error,
+        analysis,
+    )
+    return pd.DataFrame(
+        [
+            {
+                "Estimate": "MCMC posterior, median of all transits",
+                "Timing error (s)": f"{seconds.median():.0f}",
+            },
+            {
+                "Estimate": "MCMC posterior, smallest to largest",
+                "Timing error (s)": f"{seconds.min():.0f} to {seconds.max():.0f}",
+            },
+            {
+                "Estimate": "Scatter of the times around the parabola",
+                "Timing error (s)": f"{scatter * 60.0:.0f}",
+            },
+            {
+                "Estimate": "Prediction from the flux noise, without MCMC",
+                "Timing error (s)": f"{predicted * SECONDS_PER_DAY:.0f}",
+            },
+        ]
+    )
+
+
+def reference_dates_table(root: Path = ROOT) -> pd.DataFrame:
+    """List each reference with its last access date.
+
+    Parameters
+    ----------
+    root : Path
+        Repository root.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Title and date in YYYY-MM-DD format.
+    """
+    dates = access_dates(load_json(root / "references" / "references.json"))
+    return pd.DataFrame(sorted(dates.items()), columns=["Source", "Last access"])
 
 
 def sector_residual_table(fit: dict[str, Any]) -> pd.DataFrame:
