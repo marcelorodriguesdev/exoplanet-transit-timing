@@ -3,8 +3,8 @@ name: Update analysis
 on:
   workflow_dispatch:
   schedule:
-    # Mondays at 06:00 UTC
-    - cron: "0 6 * * 1"
+    # Day 1 of each month at 06:00 UTC
+    - cron: "0 6 1 * *"
 
 permissions:
   contents: read
