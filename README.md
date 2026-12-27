@@ -2,6 +2,7 @@
 
 This project measures the transit times of the exoplanet WASP-12 b in public TESS light curves and compares them with the published ephemeris.
 
+[![CI](https://github.com/marcelorodriguesdev/exoplanet-transit-timing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marcelorodriguesdev/exoplanet-transit-timing/actions/workflows/ci.yml)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/marcelorodriguesdev/exoplanet-transit-timing/HEAD)
 [Project site](https://marcelorodriguesdev.github.io/exoplanet-transit-timing/)
 
@@ -9,7 +10,7 @@ This project measures the transit times of the exoplanet WASP-12 b in public TES
 
 ## Result
 
-The pipeline fitted 119 transits in six TESS sectors (20, 43, 44, 45, 71 and 72). The typical timing error is 42 seconds.
+The pipeline fitted 119 transits in six TESS sectors (20, 43, 44, 45, 71 and 72). The typical timing error is 42 seconds, which agrees with the scatter of the measured times (see the [Methods page](https://marcelorodriguesdev.github.io/exoplanet-transit-timing/methods.html)).
 
 The TESS transit times analysed here do not support, on their own, a detection of orbital decay: the quadratic term has a significance of 1.5 sigma and Delta BIC (line minus parabola) is -2.5. The criteria are a negative period derivative, at least 3 sigma, and Delta BIC of at least 10.
 
@@ -50,6 +51,8 @@ quarto preview site
 ```
 
 Every constant is in `config/analysis.json`. Every target value is in `config/target.json`, with its source and access date. `results/run_metadata.json` records the configuration, seeds, data checksums and package versions of the stored run.
+
+`ci.yml` runs the tests and ruff on every pull request and on every push to `main`.
 
 ## Repository layout
 
