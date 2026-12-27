@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods – WASP-12 b transit timing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">WASP-12 b transit timing</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Result</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./analise.html"> 
+<span class="menu-text">Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./metodos.html" aria-current="page"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./dados_e_citacao.html"> 
+<span class="menu-text">Data and citation</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#time-system" id="toc-time-system" class="nav-link" data-scroll-target="#time-system">Time system</a></li>
+  <li><a href="#transit-model" id="toc-transit-model" class="nav-link" data-scroll-target="#transit-model">Transit model</a></li>
+  <li><a href="#sampling-and-priors" id="toc-sampling-and-priors" class="nav-link" data-scroll-target="#sampling-and-priors">Sampling and priors</a></li>
+  <li><a href="#convergence" id="toc-convergence" class="nav-link" data-scroll-target="#convergence">Convergence</a></li>
+  <li><a href="#line-parabola-and-decision-rule" id="toc-line-parabola-and-decision-rule" class="nav-link" data-scroll-target="#line-parabola-and-decision-rule">Line, parabola and decision rule</a></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
+  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<p>The command <code>python -m src.run_all</code> runs every step below, from download to figures. The tables on this page are read from the stored run, not typed by hand.</p>
+<ol type="1">
+<li><strong>Select.</strong> Read all cadences, remove NaNs, keep only <code>quality == 0</code>, and divide by the median.</li>
+<li><strong>Mask.</strong> Flag the predicted transits with <code>create_transit_mask</code>. The mask is a little longer than the transit, to protect ingress and egress.</li>
+<li><strong>Detrend.</strong> Run <code>flatten</code> with that mask, so the transits do not influence the trend and are not removed.</li>
+<li><strong>Cut.</strong> Take a window of ±1.5 transit durations around each predicted transit. Skip windows with poor coverage overall, at ingress or at egress.</li>
+<li><strong>Fit the shape.</strong> Fold all windows and fit one average transit.</li>
+<li><strong>Fit each time.</strong> Keep that shape fixed and fit every transit separately.</li>
+<li><strong>Compare.</strong> Compute O−C and fit a line and a parabola.</li>
+</ol>
+<div id="e4fd412d" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<style type="text/css">
+</style>
+
+<table id="T_c7b8b" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_c7b8b_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
+<th id="T_c7b8b_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
+<th id="T_c7b8b_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_c7b8b_row0_col0" class="data row0 col0">download</td>
+<td id="T_c7b8b_row0_col1" class="data row0 col1">mission</td>
+<td id="T_c7b8b_row0_col2" class="data row0 col2">TESS</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row1_col0" class="data row1 col0">download</td>
+<td id="T_c7b8b_row1_col1" class="data row1 col1">author</td>
+<td id="T_c7b8b_row1_col2" class="data row1 col2">SPOC</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row2_col0" class="data row2 col0">download</td>
+<td id="T_c7b8b_row2_col1" class="data row2 col1">exptime_seconds</td>
+<td id="T_c7b8b_row2_col2" class="data row2 col2">120</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row3_col0" class="data row3 col0">download</td>
+<td id="T_c7b8b_row3_col1" class="data row3 col1">flux_column</td>
+<td id="T_c7b8b_row3_col2" class="data row3 col2">pdcsap_flux</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row4_col0" class="data row4 col0">download</td>
+<td id="T_c7b8b_row4_col1" class="data row4 col1">flux_column_reason</td>
+<td id="T_c7b8b_row4_col2" class="data row4 col2">PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row5_col0" class="data row5 col0">download</td>
+<td id="T_c7b8b_row5_col1" class="data row5 col1">initial_sectors</td>
+<td id="T_c7b8b_row5_col2" class="data row5 col2">[20, 43, 44, 45, 71, 72]</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row6_col0" class="data row6 col0">cleaning</td>
+<td id="T_c7b8b_row6_col1" class="data row6 col1">mask_duration_factor</td>
+<td id="T_c7b8b_row6_col2" class="data row6 col2">1.2</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row7_col0" class="data row7 col0">cleaning</td>
+<td id="T_c7b8b_row7_col1" class="data row7 col1">flatten_window_days</td>
+<td id="T_c7b8b_row7_col2" class="data row7 col2">1.0</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row8_col0" class="data row8 col0">cleaning</td>
+<td id="T_c7b8b_row8_col1" class="data row8 col1">flatten_polyorder</td>
+<td id="T_c7b8b_row8_col2" class="data row8 col2">2</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row9_col0" class="data row9 col0">cleaning</td>
+<td id="T_c7b8b_row9_col1" class="data row9 col1">flatten_break_tolerance_cadences</td>
+<td id="T_c7b8b_row9_col2" class="data row9 col2">180</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row10_col0" class="data row10 col0">window</td>
+<td id="T_c7b8b_row10_col1" class="data row10 col1">half_width_durations</td>
+<td id="T_c7b8b_row10_col2" class="data row10 col2">1.5</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row11_col0" class="data row11 col0">window</td>
+<td id="T_c7b8b_row11_col1" class="data row11 col1">min_window_coverage</td>
+<td id="T_c7b8b_row11_col2" class="data row11 col2">0.7</td>
+</tr>
+<tr class="odd">
+<td id="T_c7b8b_row12_col0" class="data row12 col0">window</td>
+<td id="T_c7b8b_row12_col1" class="data row12 col1">min_contact_coverage</td>
+<td id="T_c7b8b_row12_col2" class="data row12 col2">0.7</td>
+</tr>
+<tr class="even">
+<td id="T_c7b8b_row13_col0" class="data row13 col0">window</td>
+<td id="T_c7b8b_row13_col1" class="data row13 col1">contact_half_width_days</td>
+<td id="T_c7b8b_row13_col2" class="data row13 col2">0.02</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="time-system" class="level2">
+<h2 class="anchored" data-anchor-id="time-system">Time system</h2>
+<p>SPOC files give barycentric time in TDB with an offset stored in the header. The code checks the time system and adds the offset, which gives BJD_TDB. The published T0 is also in BJD_TDB.</p>
+</section>
+<section id="transit-model" class="level2">
+<h2 class="anchored" data-anchor-id="transit-model">Transit model</h2>
+<p>The model is <code>batman</code> <span class="citation" data-cites="kreidberg2015">(<a href="#ref-kreidberg2015" role="doc-biblioref">Kreidberg, 2015</a>)</span> with a circular orbit and quadratic limb darkening, multiplied by a straight baseline. It is averaged over the exposure time.</p>
+<p>The folded fit has Gaussian priors on the scaled semi-major axis and the impact parameter, from <span class="citation" data-cites="collins2017">Collins et al. (<a href="#ref-collins2017" role="doc-biblioref">2017</a>)</span>. Limb darkening is free and uses the parameters of <span class="citation" data-cites="kipping2013">Kipping (<a href="#ref-kipping2013" role="doc-biblioref">2013</a>)</span>. The published TESS limb-darkening tables at VizieR could not be used, because the service returned HTTP 404 on December 27, 2026.</p>
+<div id="2524dde2" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<style type="text/css">
+</style>
+
+<table id="T_510b1" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_510b1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Parameter</th>
+<th id="T_510b1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Median</th>
+<th id="T_510b1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_510b1_row0_col0" class="data row0 col0">radius ratio</td>
+<td id="T_510b1_row0_col1" class="data row0 col1">0.1163</td>
+<td id="T_510b1_row0_col2" class="data row0 col2">0.0004</td>
+</tr>
+<tr class="even">
+<td id="T_510b1_row1_col0" class="data row1 col0">scaled semi major axis</td>
+<td id="T_510b1_row1_col1" class="data row1 col1">3.0254</td>
+<td id="T_510b1_row1_col2" class="data row1 col2">0.0189</td>
+</tr>
+<tr class="odd">
+<td id="T_510b1_row2_col0" class="data row2 col0">impact parameter</td>
+<td id="T_510b1_row2_col1" class="data row2 col1">0.3715</td>
+<td id="T_510b1_row2_col2" class="data row2 col2">0.0200</td>
+</tr>
+<tr class="even">
+<td id="T_510b1_row3_col0" class="data row3 col0">u1</td>
+<td id="T_510b1_row3_col1" class="data row3 col1">0.2364</td>
+<td id="T_510b1_row3_col2" class="data row3 col2">0.0494</td>
+</tr>
+<tr class="odd">
+<td id="T_510b1_row4_col0" class="data row4 col0">u2</td>
+<td id="T_510b1_row4_col1" class="data row4 col1">0.2705</td>
+<td id="T_510b1_row4_col2" class="data row4 col2">0.0962</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="sampling-and-priors" class="level2">
+<h2 class="anchored" data-anchor-id="sampling-and-priors">Sampling and priors</h2>
+<p>Each transit fit has five free parameters: mid-transit time, planet-to-star radius ratio, baseline level, baseline slope, and a factor that scales the flux errors. All five have uniform priors within the limits below. The scale factor is sampled in natural logarithm. The posterior is sampled with <code>emcee</code> <span class="citation" data-cites="foremanmackey2013">(<a href="#ref-foremanmackey2013" role="doc-biblioref">Foreman-Mackey et al., 2013</a>)</span>.</p>
+<div id="469c221f" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<style type="text/css">
+</style>
+
+<table id="T_0d8cc" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_0d8cc_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
+<th id="T_0d8cc_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
+<th id="T_0d8cc_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_0d8cc_row0_col0" class="data row0 col0">priors</td>
+<td id="T_0d8cc_row0_col1" class="data row0 col1">time_offset_minutes</td>
+<td id="T_0d8cc_row0_col2" class="data row0 col2">[-60.0, 60.0]</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row1_col0" class="data row1 col0">priors</td>
+<td id="T_0d8cc_row1_col1" class="data row1 col1">radius_ratio</td>
+<td id="T_0d8cc_row1_col2" class="data row1 col2">[0.05, 0.2]</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row2_col0" class="data row2 col0">priors</td>
+<td id="T_0d8cc_row2_col1" class="data row2 col1">baseline_flux</td>
+<td id="T_0d8cc_row2_col2" class="data row2 col2">[0.95, 1.05]</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row3_col0" class="data row3 col0">priors</td>
+<td id="T_0d8cc_row3_col1" class="data row3 col1">baseline_slope_per_day</td>
+<td id="T_0d8cc_row3_col2" class="data row3 col2">[-0.1, 0.1]</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row4_col0" class="data row4 col0">priors</td>
+<td id="T_0d8cc_row4_col1" class="data row4 col1">ln_error_scale</td>
+<td id="T_0d8cc_row4_col2" class="data row4 col2">[-2.0, 3.0]</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row5_col0" class="data row5 col0">priors</td>
+<td id="T_0d8cc_row5_col1" class="data row5 col1">limb_darkening_q</td>
+<td id="T_0d8cc_row5_col2" class="data row5 col2">[0.0, 1.0]</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row6_col0" class="data row6 col0">mcmc</td>
+<td id="T_0d8cc_row6_col1" class="data row6 col1">profile</td>
+<td id="T_0d8cc_row6_col2" class="data row6 col2">production</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row7_col0" class="data row7 col0">mcmc</td>
+<td id="T_0d8cc_row7_col1" class="data row7 col1">walkers</td>
+<td id="T_0d8cc_row7_col2" class="data row7 col2">32</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row8_col0" class="data row8 col0">mcmc</td>
+<td id="T_0d8cc_row8_col1" class="data row8 col1">steps</td>
+<td id="T_0d8cc_row8_col2" class="data row8 col2">5000</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row9_col0" class="data row9 col0">mcmc</td>
+<td id="T_0d8cc_row9_col1" class="data row9 col1">burn_in</td>
+<td id="T_0d8cc_row9_col2" class="data row9 col2">1000</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row10_col0" class="data row10 col0">mcmc</td>
+<td id="T_0d8cc_row10_col1" class="data row10 col1">shape_steps</td>
+<td id="T_0d8cc_row10_col2" class="data row10 col2">16000</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row11_col0" class="data row11 col0">convergence</td>
+<td id="T_0d8cc_row11_col1" class="data row11 col1">min_autocorrelation_times</td>
+<td id="T_0d8cc_row11_col2" class="data row11 col2">50</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row12_col0" class="data row12 col0">convergence</td>
+<td id="T_0d8cc_row12_col1" class="data row12 col1">acceptance_fraction</td>
+<td id="T_0d8cc_row12_col2" class="data row12 col2">[0.15, 0.7]</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row13_col0" class="data row13 col0">model</td>
+<td id="T_0d8cc_row13_col1" class="data row13 col1">limb_darkening_law</td>
+<td id="T_0d8cc_row13_col2" class="data row13 col2">quadratic</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row14_col0" class="data row14 col0">model</td>
+<td id="T_0d8cc_row14_col1" class="data row14 col1">supersample_factor</td>
+<td id="T_0d8cc_row14_col2" class="data row14 col2">3</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row15_col0" class="data row15 col0">model</td>
+<td id="T_0d8cc_row15_col1" class="data row15 col1">fold_bin_minutes</td>
+<td id="T_0d8cc_row15_col2" class="data row15 col2">4.0</td>
+</tr>
+<tr class="odd">
+<td id="T_0d8cc_row16_col0" class="data row16 col0">model</td>
+<td id="T_0d8cc_row16_col1" class="data row16 col1">eccentricity</td>
+<td id="T_0d8cc_row16_col2" class="data row16 col2">0.0</td>
+</tr>
+<tr class="even">
+<td id="T_0d8cc_row17_col0" class="data row17 col0">model</td>
+<td id="T_0d8cc_row17_col1" class="data row17 col1">omega_degrees</td>
+<td id="T_0d8cc_row17_col2" class="data row17 col2">90.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The reported time is the posterior median. The uncertainty is half the width of the central 68.27% interval. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in <code>transit_times.csv</code>.</p>
+</section>
+<section id="convergence" class="level2">
+<h2 class="anchored" data-anchor-id="convergence">Convergence</h2>
+<p>A chain counts as converged when its length after burn-in is at least the required number of autocorrelation times and the acceptance fraction is inside the limits above.</p>
+<div id="2c79e7fb" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<style type="text/css">
+</style>
+
+<table id="T_037e9" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_037e9_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Fit</th>
+<th id="T_037e9_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Converged</th>
+<th id="T_037e9_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Shortest chain (autocorrelation times)</th>
+<th id="T_037e9_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Acceptance fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_037e9_row0_col0" class="data row0 col0">Individual transits</td>
+<td id="T_037e9_row0_col1" class="data row0 col1">119 of 119</td>
+<td id="T_037e9_row0_col2" class="data row0 col2">61.5</td>
+<td id="T_037e9_row0_col3" class="data row0 col3">0.55 to 0.56</td>
+</tr>
+<tr class="even">
+<td id="T_037e9_row1_col0" class="data row1 col0">Folded transit shape</td>
+<td id="T_037e9_row1_col1" class="data row1 col1">1 of 1</td>
+<td id="T_037e9_row1_col2" class="data row1 col2">113.7</td>
+<td id="T_037e9_row1_col3" class="data row1 col3">0.44</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="line-parabola-and-decision-rule" class="level2">
+<h2 class="anchored" data-anchor-id="line-parabola-and-decision-rule">Line, parabola and decision rule</h2>
+<p>Both curves are weighted least-squares fits to O−C against epoch. When the reduced chi-square is above 1, the coefficient errors are multiplied by its square root. The quadratic coefficient gives the period change per orbit, which is converted to milliseconds per year.</p>
+<p>The data count as supporting orbital decay only if the period derivative is negative and both thresholds below are met. They are set in the configuration file.</p>
+<div id="e664a203" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<style type="text/css">
+</style>
+
+<table id="T_886ac" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_886ac_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Block</th>
+<th id="T_886ac_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Setting</th>
+<th id="T_886ac_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_886ac_row0_col0" class="data row0 col0">oc</td>
+<td id="T_886ac_row0_col1" class="data row0 col1">detection_sigma</td>
+<td id="T_886ac_row0_col2" class="data row0 col2">3.0</td>
+</tr>
+<tr class="even">
+<td id="T_886ac_row1_col0" class="data row1 col0">oc</td>
+<td id="T_886ac_row1_col1" class="data row1 col1">delta_bic_threshold</td>
+<td id="T_886ac_row1_col2" class="data row1 col2">10.0</td>
+</tr>
+<tr class="odd">
+<td id="T_886ac_row2_col0" class="data row2 col0">oc</td>
+<td id="T_886ac_row2_col1" class="data row2 col1">large_oc_minutes</td>
+<td id="T_886ac_row2_col2" class="data row2 col2">10.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A second check has no free parameters. The archive T0 and period come from a quadratic fit by <span class="citation" data-cites="leonardi2024">Leonardi et al. (<a href="#ref-leonardi2024" role="doc-biblioref">2024</a>)</span>, so they describe the orbit at T0 and need the decay term from the same paper (their Eq. 4) to predict later transits. The archive table does not list that term.</p>
+</section>
+<section id="validation" class="level2">
+<h2 class="anchored" data-anchor-id="validation">Validation</h2>
+<p>The tests inject transits with known times and depths into synthetic light curves, including SPOC-like files with trends, gaps and flagged cadences. They check that the pipeline recovers the injected values within the uncertainties, that an injected decay is detected, and that a constant period is not reported as decay.</p>
+</section>
+<section id="software" class="level2">
+<h2 class="anchored" data-anchor-id="software">Software</h2>
+<div id="2c3750f5" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<style type="text/css">
+</style>
+
+<table id="T_2c588" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_2c588_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Package</th>
+<th id="T_2c588_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_2c588_row0_col0" class="data row0 col0">python</td>
+<td id="T_2c588_row0_col1" class="data row0 col1">3.12.16</td>
+</tr>
+<tr class="even">
+<td id="T_2c588_row1_col0" class="data row1 col0">lightkurve</td>
+<td id="T_2c588_row1_col1" class="data row1 col1">2.6.0</td>
+</tr>
+<tr class="odd">
+<td id="T_2c588_row2_col0" class="data row2 col0">astropy</td>
+<td id="T_2c588_row2_col1" class="data row2 col1">8.0.3</td>
+</tr>
+<tr class="even">
+<td id="T_2c588_row3_col0" class="data row3 col0">astroquery</td>
+<td id="T_2c588_row3_col1" class="data row3 col1">0.4.12</td>
+</tr>
+<tr class="odd">
+<td id="T_2c588_row4_col0" class="data row4 col0">numpy</td>
+<td id="T_2c588_row4_col1" class="data row4 col1">2.5.5</td>
+</tr>
+<tr class="even">
+<td id="T_2c588_row5_col0" class="data row5 col0">pandas</td>
+<td id="T_2c588_row5_col1" class="data row5 col1">2.3.3</td>
+</tr>
+<tr class="odd">
+<td id="T_2c588_row6_col0" class="data row6 col0">matplotlib</td>
+<td id="T_2c588_row6_col1" class="data row6 col1">3.11.2</td>
+</tr>
+<tr class="even">
+<td id="T_2c588_row7_col0" class="data row7 col0">scipy</td>
+<td id="T_2c588_row7_col1" class="data row7 col1">1.18.1</td>
+</tr>
+<tr class="odd">
+<td id="T_2c588_row8_col0" class="data row8 col0">batman-package</td>
+<td id="T_2c588_row8_col1" class="data row8 col1">2.5.3</td>
+</tr>
+<tr class="even">
+<td id="T_2c588_row9_col0" class="data row9 col0">emcee</td>
+<td id="T_2c588_row9_col1" class="data row9 col1">3.1.6</td>
+</tr>
+<tr class="odd">
+<td id="T_2c588_row10_col0" class="data row10 col0">plotly</td>
+<td id="T_2c588_row10_col1" class="data row10 col1">7.3.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-collins2017" class="csl-entry" role="listitem">
+Collins, K. A., Kielkopf, J. F., &amp; Stassun, K. G. (2017). Transit timing variation measurements of WASP-12b and Qatar-1b: No evidence of additional planets. <em>The Astronomical Journal</em>, <em>153</em>(2), Article 78. <a href="https://doi.org/10.3847/1538-3881/153/2/78">https://doi.org/10.3847/1538-3881/153/2/78</a>
+</div>
+<div id="ref-foremanmackey2013" class="csl-entry" role="listitem">
+Foreman-Mackey, D., Hogg, D. W., Lang, D., &amp; Goodman, J. (2013). emcee: The MCMC hammer. <em>Publications of the Astronomical Society of the Pacific</em>, <em>125</em>(925), 306–312. <a href="https://doi.org/10.1086/670067">https://doi.org/10.1086/670067</a>
+</div>
+<div id="ref-kipping2013" class="csl-entry" role="listitem">
+Kipping, D. M. (2013). Efficient, uninformative sampling of limb darkening coefficients for two-parameter laws. <em>Monthly Notices of the Royal Astronomical Society</em>, <em>435</em>(3), 2152–2160. <a href="https://doi.org/10.1093/mnras/stt1435">https://doi.org/10.1093/mnras/stt1435</a>
+</div>
+<div id="ref-kreidberg2015" class="csl-entry" role="listitem">
+Kreidberg, L. (2015). batman: BAsic Transit Model cAlculatioN in Python. <em>Publications of the Astronomical Society of the Pacific</em>, <em>127</em>(957), 1161–1165. <a href="https://doi.org/10.1086/683602">https://doi.org/10.1086/683602</a>
+</div>
+<div id="ref-leonardi2024" class="csl-entry" role="listitem">
+Leonardi, P., Nascimbeni, V., Granata, V., Malavolta, L., Borsato, L., Biazzo, K., Lanza, A. F., Desidera, S., Piotto, G., Nardiello, D., Damasso, M., Cunial, A., &amp; Bedin, L. R. (2024). TASTE V. A new ground-based investigation of orbital decay in the ultra-hot Jupiter WASP-12b. <em>Astronomy &amp; Astrophysics</em>, <em>686</em>, Article A84. <a href="https://doi.org/10.1051/0004-6361/202348363">https://doi.org/10.1051/0004-6361/202348363</a>
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/marcelorodriguesdev\.github\.io\/exoplanet-transit-timing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

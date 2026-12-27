@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Data and citation – WASP-12 b transit timing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">WASP-12 b transit timing</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Result</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./analise.html"> 
+<span class="menu-text">Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./metodos.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./dados_e_citacao.html" aria-current="page"> 
+<span class="menu-text">Data and citation</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data" id="toc-data" class="nav-link active" data-scroll-target="#data">Data</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#access-log" id="toc-access-log" class="nav-link" data-scroll-target="#access-log">Access log</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data and citation</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The light curves are SPOC products for the TESS mission, from the Mikulski Archive for Space Telescopes <span class="citation" data-cites="mast-tess">(<a href="#ref-mast-tess" role="doc-biblioref">TESS Team, 2021</a>)</span>.</p>
+<div id="2dd07fd4" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<style type="text/css">
+</style>
+
+<table id="T_58ab0" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_58ab0_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Sector</th>
+<th id="T_58ab0_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Cadence (s)</th>
+<th id="T_58ab0_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Points</th>
+<th id="T_58ab0_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Flux column</th>
+<th id="T_58ab0_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Data release</th>
+<th id="T_58ab0_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">SPOC version</th>
+<th id="T_58ab0_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">Transits expected</th>
+<th id="T_58ab0_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">Transits fitted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_58ab0_row0_col0" class="data row0 col0">20</td>
+<td id="T_58ab0_row0_col1" class="data row0 col1">120</td>
+<td id="T_58ab0_row0_col2" class="data row0 col2">18954</td>
+<td id="T_58ab0_row0_col3" class="data row0 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row0_col4" class="data row0 col4">73</td>
+<td id="T_58ab0_row0_col5" class="data row0 col5">spoc-5.0.96-20230729</td>
+<td id="T_58ab0_row0_col6" class="data row0 col6">24</td>
+<td id="T_58ab0_row0_col7" class="data row0 col7">21</td>
+</tr>
+<tr class="even">
+<td id="T_58ab0_row1_col0" class="data row1 col0">43</td>
+<td id="T_58ab0_row1_col1" class="data row1 col1">120</td>
+<td id="T_58ab0_row1_col2" class="data row1 col2">17804</td>
+<td id="T_58ab0_row1_col3" class="data row1 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row1_col4" class="data row1 col4">62</td>
+<td id="T_58ab0_row1_col5" class="data row1 col5">spoc-5.0.45-20211006</td>
+<td id="T_58ab0_row1_col6" class="data row1 col6">22</td>
+<td id="T_58ab0_row1_col7" class="data row1 col7">20</td>
+</tr>
+<tr class="odd">
+<td id="T_58ab0_row2_col0" class="data row2 col0">44</td>
+<td id="T_58ab0_row2_col1" class="data row2 col1">120</td>
+<td id="T_58ab0_row2_col2" class="data row2 col2">17466</td>
+<td id="T_58ab0_row2_col3" class="data row2 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row2_col4" class="data row2 col4">64</td>
+<td id="T_58ab0_row2_col5" class="data row2 col5">spoc-5.0.50-20211123</td>
+<td id="T_58ab0_row2_col6" class="data row2 col6">22</td>
+<td id="T_58ab0_row2_col7" class="data row2 col7">20</td>
+</tr>
+<tr class="even">
+<td id="T_58ab0_row3_col0" class="data row3 col0">45</td>
+<td id="T_58ab0_row3_col1" class="data row3 col1">120</td>
+<td id="T_58ab0_row3_col2" class="data row3 col2">18089</td>
+<td id="T_58ab0_row3_col3" class="data row3 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row3_col4" class="data row3 col4">65</td>
+<td id="T_58ab0_row3_col5" class="data row3 col5">spoc-5.0.54-20211208</td>
+<td id="T_58ab0_row3_col6" class="data row3 col6">23</td>
+<td id="T_58ab0_row3_col7" class="data row3 col7">21</td>
+</tr>
+<tr class="odd">
+<td id="T_58ab0_row4_col0" class="data row4 col0">71</td>
+<td id="T_58ab0_row4_col1" class="data row4 col1">120</td>
+<td id="T_58ab0_row4_col2" class="data row4 col2">18677</td>
+<td id="T_58ab0_row4_col3" class="data row4 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row4_col4" class="data row4 col4">100</td>
+<td id="T_58ab0_row4_col5" class="data row4 col5">spoc-5.0.101-20231004</td>
+<td id="T_58ab0_row4_col6" class="data row4 col6">22</td>
+<td id="T_58ab0_row4_col7" class="data row4 col7">19</td>
+</tr>
+<tr class="even">
+<td id="T_58ab0_row5_col0" class="data row5 col0">72</td>
+<td id="T_58ab0_row5_col1" class="data row5 col1">120</td>
+<td id="T_58ab0_row5_col2" class="data row5 col2">18292</td>
+<td id="T_58ab0_row5_col3" class="data row5 col3">PDCSAP_FLUX</td>
+<td id="T_58ab0_row5_col4" class="data row5 col4">102</td>
+<td id="T_58ab0_row5_col5" class="data row5 col5">spoc-5.0.103-20231116</td>
+<td id="T_58ab0_row5_col6" class="data row5 col6">22</td>
+<td id="T_58ab0_row5_col7" class="data row5 col7">18</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="0c8ce7b6" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<p>PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.</p>
+</div>
+</div>
+<p>The raw files are not in the repository. The pipeline downloads them, and <code>data/manifest.json</code> stores their names and SHA-256 checksums.</p>
+<p>MAST states that most of its data are in the public domain under CC0, and that users are expected to acknowledge the mission <span class="citation" data-cites="mast-policy">(<a href="#ref-mast-policy" role="doc-biblioref">Mikulski Archive for Space Telescopes, n.d.-a</a>)</span>. The MIT license of this repository covers the code only.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Short baseline.</strong> The TESS sectors used here cover about four years. Published studies combine more than a decade of transits.</li>
+<li><strong>One telescope.</strong> Occultation times and radial velocities are not analysed. This work cannot separate orbital decay from other causes of a period change, such as apsidal precession.</li>
+<li><strong>Shared data.</strong> The published ephemeris already includes some TESS transits, so the agreement with it is not a fully independent test.</li>
+<li><strong>Fixed shape.</strong> All transits share one shape. Uncertainty in that shape is not added to the timing errors. The model is symmetric, so the effect on mid-transit times should be small.</li>
+<li><strong>White noise.</strong> The error scale absorbs extra scatter, but correlated noise inside a window is not modelled.</li>
+<li><strong>Limb darkening.</strong> It was fitted from the data and not compared with published tables, because VizieR was unavailable.</li>
+</ul>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>TESS, copied from the MAST page <span class="citation" data-cites="mast-ack">(<a href="#ref-mast-ack" role="doc-biblioref">Mikulski Archive for Space Telescopes, n.d.-b</a>)</span>, accessed on December 27, 2026 (<a href="https://archive.stsci.edu/publishing/mission-acknowledgements" class="uri">https://archive.stsci.edu/publishing/mission-acknowledgements</a>):</p>
+<blockquote class="blockquote">
+<p>This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555.</p>
+</blockquote>
+<p>NASA Exoplanet Archive, copied from its page <span class="citation" data-cites="nea-ack">(<a href="#ref-nea-ack" role="doc-biblioref">NASA Exoplanet Archive, 2025</a>)</span>, accessed on December 27, 2026 (<a href="https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html" class="uri">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</a>):</p>
+<blockquote class="blockquote">
+<p>This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.</p>
+</blockquote>
+<p>Lightkurve asks for this citation <span class="citation" data-cites="lightkurve">(<a href="#ref-lightkurve" role="doc-biblioref">Lightkurve Developers, n.d.</a>)</span>:</p>
+<blockquote class="blockquote">
+<p>This research made use of Lightkurve, a Python package for Kepler and TESS data analysis (Lightkurve Collaboration, 2018).</p>
+</blockquote>
+</section>
+<section id="access-log" class="level2">
+<h2 class="anchored" data-anchor-id="access-log">Access log</h2>
+<p>Every external source that was opened, with its date and status.</p>
+<div id="b240a106" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<style type="text/css">
+</style>
+
+<table id="T_60423" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_60423_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">url</th>
+<th id="T_60423_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">access_date</th>
+<th id="T_60423_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">excerpt_used</th>
+<th id="T_60423_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_60423_row0_col0" class="data row0 col0">https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&amp;format=json</td>
+<td id="T_60423_row0_col1" class="data row0 col1">2026-12-27</td>
+<td id="T_60423_row0_col2" class="data row0 col2">WASP-12 b default row (Leonardi et al. 2024, row update 2025-02-12): period, T0, duration, TIC ID, coordinates. Row of Collins et al. 2017: transit shape</td>
+<td id="T_60423_row0_col3" class="data row0 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row1_col0" class="data row1 col0">https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html</td>
+<td id="T_60423_row1_col1" class="data row1 col1">2026-12-27</td>
+<td id="T_60423_row1_col2" class="data row1 col2">Table name ps; column names checked in TAP_SCHEMA.columns; page last updated 24 July 2026</td>
+<td id="T_60423_row1_col3" class="data row1 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row2_col0" class="data row2 col0">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</td>
+<td id="T_60423_row2_col1" class="data row2 col1">2026-12-27</td>
+<td id="T_60423_row2_col2" class="data row2 col2">Standard acknowledgement text; page last updated 13 August 2025</td>
+<td id="T_60423_row2_col3" class="data row2 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row3_col0" class="data row3 col0">https://mast.stsci.edu/api/v0/invoke</td>
+<td id="T_60423_row3_col1" class="data row3 col1">2026-12-27</td>
+<td id="T_60423_row3_col2" class="data row3 col2">SPOC 120 s light curves of TIC 86396382: sectors 20, 43, 44, 45, 71, 72. Light curve files downloaded</td>
+<td id="T_60423_row3_col3" class="data row3 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row4_col0" class="data row4 col0">https://archive.stsci.edu/publishing/mission-acknowledgements</td>
+<td id="T_60423_row4_col1" class="data row4 col1">2026-12-27</td>
+<td id="T_60423_row4_col2" class="data row4 col2">TESS acknowledgement text</td>
+<td id="T_60423_row4_col3" class="data row4 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row5_col0" class="data row5 col0">https://archive.stsci.edu/publishing/data-use</td>
+<td id="T_60423_row5_col1" class="data row5 col1">2026-12-27</td>
+<td id="T_60423_row5_col2" class="data row5 col2">Most MAST data are in the public domain (CC0); acknowledgement expected</td>
+<td id="T_60423_row5_col3" class="data row5 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row6_col0" class="data row6 col0">https://arxiv.org/html/2402.12120</td>
+<td id="T_60423_row6_col1" class="data row6 col1">2026-12-27</td>
+<td id="T_60423_row6_col2" class="data row6 col2">Leonardi et al. (2024), Eq. (4): T0, P, dP/dE = (-1.082 +/- 0.042)e-9 d/orbit, dP/dt = -31.27 +/- 1.23 ms/yr</td>
+<td id="T_60423_row6_col3" class="data row6 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row7_col0" class="data row7 col0">https://arxiv.org/abs/2402.12120</td>
+<td id="T_60423_row7_col1" class="data row7 col1">2026-12-27</td>
+<td id="T_60423_row7_col2" class="data row7 col2">Leonardi et al. (2024), abstract: dP/dt = -30.72 +/- 2.67</td>
+<td id="T_60423_row7_col3" class="data row7 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row8_col0" class="data row8 col0">https://arxiv.org/abs/1911.09131</td>
+<td id="T_60423_row8_col1" class="data row8 col1">2026-12-27</td>
+<td id="T_60423_row8_col2" class="data row8 col2">Yee et al. (2020), abstract: period decrease of 29 +/- 2 ms/yr</td>
+<td id="T_60423_row8_col3" class="data row8 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row9_col0" class="data row9 col0">https://arxiv.org/abs/2012.02211</td>
+<td id="T_60423_row9_col1" class="data row9 col1">2026-12-27</td>
+<td id="T_60423_row9_col2" class="data row9 col2">Turner et al. (2021), abstract: decay rate of 32.53 +/- 1.62 ms/yr</td>
+<td id="T_60423_row9_col3" class="data row9 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row10_col0" class="data row10 col0">https://arxiv.org/abs/2201.08370</td>
+<td id="T_60423_row10_col1" class="data row10 col1">2026-12-27</td>
+<td id="T_60423_row10_col2" class="data row10 col2">Wong et al. (2022), abstract: -29.81 +/- 0.94 ms/yr</td>
+<td id="T_60423_row10_col3" class="data row10 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row11_col0" class="data row11 col0">https://api.crossref.org/works/10.1051/0004-6361/202348363</td>
+<td id="T_60423_row11_col1" class="data row11 col1">2026-12-27</td>
+<td id="T_60423_row11_col2" class="data row11 col2">Bibliographic metadata of leonardi2024</td>
+<td id="T_60423_row11_col3" class="data row11 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row12_col0" class="data row12 col0">https://api.crossref.org/works/10.3847/2041-8213/ab5c16</td>
+<td id="T_60423_row12_col1" class="data row12 col1">2026-12-27</td>
+<td id="T_60423_row12_col2" class="data row12 col2">Bibliographic metadata of yee2020</td>
+<td id="T_60423_row12_col3" class="data row12 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row13_col0" class="data row13 col0">https://api.crossref.org/works/10.3847/1538-3881/abd178</td>
+<td id="T_60423_row13_col1" class="data row13 col1">2026-12-27</td>
+<td id="T_60423_row13_col2" class="data row13 col2">Bibliographic metadata of turner2021</td>
+<td id="T_60423_row13_col3" class="data row13 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row14_col0" class="data row14 col0">https://api.crossref.org/works/10.3847/1538-3881/ac5680</td>
+<td id="T_60423_row14_col1" class="data row14 col1">2026-12-27</td>
+<td id="T_60423_row14_col2" class="data row14 col2">Bibliographic metadata of wong2022</td>
+<td id="T_60423_row14_col3" class="data row14 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row15_col0" class="data row15 col0">https://api.crossref.org/works/10.3847/1538-3881/153/2/78</td>
+<td id="T_60423_row15_col1" class="data row15 col1">2026-12-27</td>
+<td id="T_60423_row15_col2" class="data row15 col2">Bibliographic metadata of collins2017</td>
+<td id="T_60423_row15_col3" class="data row15 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row16_col0" class="data row16 col0">https://api.crossref.org/works/10.3847/PSJ/ade3c2</td>
+<td id="T_60423_row16_col1" class="data row16 col1">2026-12-27</td>
+<td id="T_60423_row16_col2" class="data row16 col2">Bibliographic metadata of christiansen2025</td>
+<td id="T_60423_row16_col3" class="data row16 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row17_col0" class="data row17 col0">https://api.crossref.org/works/10.1086/683602</td>
+<td id="T_60423_row17_col1" class="data row17 col1">2026-12-27</td>
+<td id="T_60423_row17_col2" class="data row17 col2">Bibliographic metadata of kreidberg2015</td>
+<td id="T_60423_row17_col3" class="data row17 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row18_col0" class="data row18 col0">https://api.crossref.org/works/10.1086/670067</td>
+<td id="T_60423_row18_col1" class="data row18 col1">2026-12-27</td>
+<td id="T_60423_row18_col2" class="data row18 col2">Bibliographic metadata of foremanmackey2013</td>
+<td id="T_60423_row18_col3" class="data row18 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row19_col0" class="data row19 col0">https://api.crossref.org/works/10.1093/mnras/stt1435</td>
+<td id="T_60423_row19_col1" class="data row19 col1">2026-12-27</td>
+<td id="T_60423_row19_col2" class="data row19 col2">Bibliographic metadata of kipping2013</td>
+<td id="T_60423_row19_col3" class="data row19 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row20_col0" class="data row20 col0">https://api.datacite.org/dois/10.26133/NEA12</td>
+<td id="T_60423_row20_col1" class="data row20 col1">2026-12-27</td>
+<td id="T_60423_row20_col2" class="data row20 col2">Title and creator of the Planetary Systems Table</td>
+<td id="T_60423_row20_col3" class="data row20 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row21_col0" class="data row21 col0">https://api.datacite.org/dois/10.17909/t9-nmc8-f686</td>
+<td id="T_60423_row21_col1" class="data row21 col1">2026-12-27</td>
+<td id="T_60423_row21_col2" class="data row21 col2">Title and creator of TESS Light Curves - All Sectors</td>
+<td id="T_60423_row21_col3" class="data row21 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row22_col0" class="data row22 col0">https://lightkurve.github.io/lightkurve/about/citing.html</td>
+<td id="T_60423_row22_col1" class="data row22 col1">2026-12-27</td>
+<td id="T_60423_row22_col2" class="data row22 col2">Requested Lightkurve citation</td>
+<td id="T_60423_row22_col3" class="data row22 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row23_col0" class="data row23 col0">https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/</td>
+<td id="T_60423_row23_col1" class="data row23 col1">2026-12-27</td>
+<td id="T_60423_row23_col2" class="data row23 col2">Description of the project; page last updated 14 September 2026</td>
+<td id="T_60423_row23_col3" class="data row23 col3">verified</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row24_col0" class="data row24 col0">https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl</td>
+<td id="T_60423_row24_col1" class="data row24 col1">2026-12-27</td>
+<td id="T_60423_row24_col2" class="data row24 col2">APA 7th edition CSL style (CC BY-SA 3.0), saved as site/apa.csl</td>
+<td id="T_60423_row24_col3" class="data row24 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row25_col0" class="data row25 col0">https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/A%2BA/600/A30</td>
+<td id="T_60423_row25_col1" class="data row25 col1">2026-12-27</td>
+<td id="T_60423_row25_col2" class="data row25 col2">Nothing used. Published TESS limb-darkening tables were wanted; limb darkening is fitted from the data instead</td>
+<td id="T_60423_row25_col3" class="data row25 col3">unverified: HTTP 404, 'This page is currently unavailable'</td>
+</tr>
+<tr class="odd">
+<td id="T_60423_row26_col0" class="data row26 col0">https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_tranmid%2Cpl_tranmiderr1%2Cpl_tsystemref%2Cpl_trandur%2Cpl_trandurerr1%2Crowupdate%2Creleasedate+from+ps+where+default_flag%3D1+and+pl_name%3D%27WASP-12+b%27&amp;format=json</td>
+<td id="T_60423_row26_col1" class="data row26 col1">2026-12-27</td>
+<td id="T_60423_row26_col2" class="data row26 col2">Period 1.091418901 d; T0 2457607.519305 BJD_TDB; reference Leonardi et al. 2024; row update 2025-02-12</td>
+<td id="T_60423_row26_col3" class="data row26 col3">verified</td>
+</tr>
+<tr class="even">
+<td id="T_60423_row27_col0" class="data row27 col0">https://mast.stsci.edu/api/v0/invoke</td>
+<td id="T_60423_row27_col1" class="data row27 col1">2026-12-27</td>
+<td id="T_60423_row27_col2" class="data row27 col2">SPOC light curve sectors for TIC 86396382: [20, 43, 44, 45, 71, 72]</td>
+<td id="T_60423_row27_col3" class="data row27 col3">verified</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-christiansen2025" class="csl-entry" role="listitem">
+Christiansen, J. L., McElroy, D. L., Harbut, M., Ciardi, D. R., Crane, M., Good, J., Hardegree-Ullman, K. K., Kesseli, A. Y., Lund, M. B., Lynn, M., Muthiar, A., Nilsson, R., Oluyide, T., Papin, M., Rivera, A., Swain, M., Susemiehl, N. D., Tam, R., van Eyken, J., &amp; Beichman, C. (2025). The NASA Exoplanet Archive and Exoplanet Follow-up Observing Program: Data, tools, and usage. <em>The Planetary Science Journal</em>, <em>6</em>(8), Article 186. <a href="https://doi.org/10.3847/PSJ/ade3c2">https://doi.org/10.3847/PSJ/ade3c2</a>
+</div>
+<div id="ref-collins2017" class="csl-entry" role="listitem">
+Collins, K. A., Kielkopf, J. F., &amp; Stassun, K. G. (2017). Transit timing variation measurements of WASP-12b and Qatar-1b: No evidence of additional planets. <em>The Astronomical Journal</em>, <em>153</em>(2), Article 78. <a href="https://doi.org/10.3847/1538-3881/153/2/78">https://doi.org/10.3847/1538-3881/153/2/78</a>
+</div>
+<div id="ref-foremanmackey2013" class="csl-entry" role="listitem">
+Foreman-Mackey, D., Hogg, D. W., Lang, D., &amp; Goodman, J. (2013). emcee: The MCMC hammer. <em>Publications of the Astronomical Society of the Pacific</em>, <em>125</em>(925), 306–312. <a href="https://doi.org/10.1086/670067">https://doi.org/10.1086/670067</a>
+</div>
+<div id="ref-kipping2013" class="csl-entry" role="listitem">
+Kipping, D. M. (2013). Efficient, uninformative sampling of limb darkening coefficients for two-parameter laws. <em>Monthly Notices of the Royal Astronomical Society</em>, <em>435</em>(3), 2152–2160. <a href="https://doi.org/10.1093/mnras/stt1435">https://doi.org/10.1093/mnras/stt1435</a>
+</div>
+<div id="ref-kreidberg2015" class="csl-entry" role="listitem">
+Kreidberg, L. (2015). batman: BAsic Transit Model cAlculatioN in Python. <em>Publications of the Astronomical Society of the Pacific</em>, <em>127</em>(957), 1161–1165. <a href="https://doi.org/10.1086/683602">https://doi.org/10.1086/683602</a>
+</div>
+<div id="ref-leonardi2024" class="csl-entry" role="listitem">
+Leonardi, P., Nascimbeni, V., Granata, V., Malavolta, L., Borsato, L., Biazzo, K., Lanza, A. F., Desidera, S., Piotto, G., Nardiello, D., Damasso, M., Cunial, A., &amp; Bedin, L. R. (2024). TASTE V. A new ground-based investigation of orbital decay in the ultra-hot Jupiter WASP-12b. <em>Astronomy &amp; Astrophysics</em>, <em>686</em>, Article A84. <a href="https://doi.org/10.1051/0004-6361/202348363">https://doi.org/10.1051/0004-6361/202348363</a>
+</div>
+<div id="ref-lightkurve" class="csl-entry" role="listitem">
+Lightkurve Developers. (n.d.). <em>Citing Lightkurve &amp; its dependencies</em>. Lightkurve. Retrieved December 27, 2026, from <a href="https://lightkurve.github.io/lightkurve/about/citing.html">https://lightkurve.github.io/lightkurve/about/citing.html</a>
+</div>
+<div id="ref-mast-policy" class="csl-entry" role="listitem">
+Mikulski Archive for Space Telescopes. (n.d.-a). <em>MAST data use policy</em>. Space Telescope Science Institute. Retrieved December 27, 2026, from <a href="https://archive.stsci.edu/publishing/data-use">https://archive.stsci.edu/publishing/data-use</a>
+</div>
+<div id="ref-mast-ack" class="csl-entry" role="listitem">
+Mikulski Archive for Space Telescopes. (n.d.-b). <em>Mission acknowledgements</em>. Space Telescope Science Institute. Retrieved December 27, 2026, from <a href="https://archive.stsci.edu/publishing/mission-acknowledgements">https://archive.stsci.edu/publishing/mission-acknowledgements</a>
+</div>
+<div id="ref-exoplanet-watch" class="csl-entry" role="listitem">
+NASA. (2026, September 14). <em>Exoplanet Watch overview</em>. NASA Science. Retrieved December 27, 2026, from <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/">https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/</a>
+</div>
+<div id="ref-nea-ack" class="csl-entry" role="listitem">
+NASA Exoplanet Archive. (2025, August 13). <em>Acknowledging the NASA Exoplanet Archive in publications</em>. Retrieved December 27, 2026, from <a href="https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html">https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html</a>
+</div>
+<div id="ref-nea-tap" class="csl-entry" role="listitem">
+NASA Exoplanet Archive. (2026, July 24). <em>Retrieving Exoplanet Archive data with Table Access Protocol</em>. Retrieved December 27, 2026, from <a href="https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html">https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html</a>
+</div>
+<div id="ref-nea-ps" class="csl-entry" role="listitem">
+NASA Exoplanet Science Institute. (2020). <em>Planetary systems table</em>. NASA Exoplanet Archive. Retrieved December 27, 2026, from <a href="https://doi.org/10.26133/NEA12">https://doi.org/10.26133/NEA12</a>
+</div>
+<div id="ref-mast-tess" class="csl-entry" role="listitem">
+TESS Team. (2021). <em>TESS light curves - all sectors</em>. Mikulski Archive for Space Telescopes. Retrieved December 27, 2026, from <a href="https://doi.org/10.17909/t9-nmc8-f686">https://doi.org/10.17909/t9-nmc8-f686</a>
+</div>
+<div id="ref-turner2021" class="csl-entry" role="listitem">
+Turner, J. D., Ridden-Harper, A., &amp; Jayawardhana, R. (2021). Decaying orbit of the hot Jupiter WASP-12b: Confirmation with TESS observations. <em>The Astronomical Journal</em>, <em>161</em>(2), Article 72. <a href="https://doi.org/10.3847/1538-3881/abd178">https://doi.org/10.3847/1538-3881/abd178</a>
+</div>
+<div id="ref-wong2022" class="csl-entry" role="listitem">
+Wong, I., Shporer, A., Vissapragada, S., Greklek-McKeon, M., Knutson, H. A., Winn, J. N., &amp; Benneke, B. (2022). TESS revisits WASP-12: Updated orbital decay rate and constraints on atmospheric variability. <em>The Astronomical Journal</em>, <em>163</em>(4), Article 175. <a href="https://doi.org/10.3847/1538-3881/ac5680">https://doi.org/10.3847/1538-3881/ac5680</a>
+</div>
+<div id="ref-yee2020" class="csl-entry" role="listitem">
+Yee, S. W., Winn, J. N., Knutson, H. A., Patra, K. C., Vissapragada, S., Zhang, M. M., Holman, M. J., Shporer, A., &amp; Wright, J. T. (2020). The orbit of WASP-12b is decaying. <em>The Astrophysical Journal Letters</em>, <em>888</em>(1), Article L5. <a href="https://doi.org/10.3847/2041-8213/ab5c16">https://doi.org/10.3847/2041-8213/ab5c16</a>
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/marcelorodriguesdev\.github\.io\/exoplanet-transit-timing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

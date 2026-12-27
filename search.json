@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "metodos.html",
+    "href": "metodos.html",
+    "title": "Methods",
+    "section": "",
+    "text": "The command python -m src.run_all runs every step below, from download to figures. The tables on this page are read from the stored run, not typed by hand.\n\nSelect. Read all cadences, remove NaNs, keep only quality == 0, and divide by the median.\nMask. Flag the predicted transits with create_transit_mask. The mask is a little longer than the transit, to protect ingress and egress.\nDetrend. Run flatten with that mask, so the transits do not influence the trend and are not removed.\nCut. Take a window of ±1.5 transit durations around each predicted transit. Skip windows with poor coverage overall, at ingress or at egress.\nFit the shape. Fold all windows and fit one average transit.\nFit each time. Keep that shape fixed and fit every transit separately.\nCompare. Compute O−C and fit a line and a parabola.\n\n\n\n\n\n\n\n\nBlock\nSetting\nValue\n\n\n\n\ndownload\nmission\nTESS\n\n\ndownload\nauthor\nSPOC\n\n\ndownload\nexptime_seconds\n120\n\n\ndownload\nflux_column\npdcsap_flux\n\n\ndownload\nflux_column_reason\nPDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.\n\n\ndownload\ninitial_sectors\n[20, 43, 44, 45, 71, 72]\n\n\ncleaning\nmask_duration_factor\n1.2\n\n\ncleaning\nflatten_window_days\n1.0\n\n\ncleaning\nflatten_polyorder\n2\n\n\ncleaning\nflatten_break_tolerance_cadences\n180\n\n\nwindow\nhalf_width_durations\n1.5\n\n\nwindow\nmin_window_coverage\n0.7\n\n\nwindow\nmin_contact_coverage\n0.7\n\n\nwindow\ncontact_half_width_days\n0.02"
+  },
+  {
+    "objectID": "metodos.html#pipeline",
+    "href": "metodos.html#pipeline",
+    "title": "Methods",
+    "section": "",
+    "text": "The command python -m src.run_all runs every step below, from download to figures. The tables on this page are read from the stored run, not typed by hand.\n\nSelect. Read all cadences, remove NaNs, keep only quality == 0, and divide by the median.\nMask. Flag the predicted transits with create_transit_mask. The mask is a little longer than the transit, to protect ingress and egress.\nDetrend. Run flatten with that mask, so the transits do not influence the trend and are not removed.\nCut. Take a window of ±1.5 transit durations around each predicted transit. Skip windows with poor coverage overall, at ingress or at egress.\nFit the shape. Fold all windows and fit one average transit.\nFit each time. Keep that shape fixed and fit every transit separately.\nCompare. Compute O−C and fit a line and a parabola.\n\n\n\n\n\n\n\n\nBlock\nSetting\nValue\n\n\n\n\ndownload\nmission\nTESS\n\n\ndownload\nauthor\nSPOC\n\n\ndownload\nexptime_seconds\n120\n\n\ndownload\nflux_column\npdcsap_flux\n\n\ndownload\nflux_column_reason\nPDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.\n\n\ndownload\ninitial_sectors\n[20, 43, 44, 45, 71, 72]\n\n\ncleaning\nmask_duration_factor\n1.2\n\n\ncleaning\nflatten_window_days\n1.0\n\n\ncleaning\nflatten_polyorder\n2\n\n\ncleaning\nflatten_break_tolerance_cadences\n180\n\n\nwindow\nhalf_width_durations\n1.5\n\n\nwindow\nmin_window_coverage\n0.7\n\n\nwindow\nmin_contact_coverage\n0.7\n\n\nwindow\ncontact_half_width_days\n0.02"
+  },
+  {
+    "objectID": "metodos.html#time-system",
+    "href": "metodos.html#time-system",
+    "title": "Methods",
+    "section": "Time system",
+    "text": "Time system\nSPOC files give barycentric time in TDB with an offset stored in the header. The code checks the time system and adds the offset, which gives BJD_TDB. The published T0 is also in BJD_TDB."
+  },
+  {
+    "objectID": "metodos.html#transit-model",
+    "href": "metodos.html#transit-model",
+    "title": "Methods",
+    "section": "Transit model",
+    "text": "Transit model\nThe model is batman (Kreidberg, 2015) with a circular orbit and quadratic limb darkening, multiplied by a straight baseline. It is averaged over the exposure time.\nThe folded fit has Gaussian priors on the scaled semi-major axis and the impact parameter, from Collins et al. (2017). Limb darkening is free and uses the parameters of Kipping (2013). The published TESS limb-darkening tables at VizieR could not be used, because the service returned HTTP 404 on December 27, 2026.\n\n\n\n\n\n\n\nParameter\nMedian\nUncertainty\n\n\n\n\nradius ratio\n0.1163\n0.0004\n\n\nscaled semi major axis\n3.0254\n0.0189\n\n\nimpact parameter\n0.3715\n0.0200\n\n\nu1\n0.2364\n0.0494\n\n\nu2\n0.2705\n0.0962"
+  },
+  {
+    "objectID": "metodos.html#sampling-and-priors",
+    "href": "metodos.html#sampling-and-priors",
+    "title": "Methods",
+    "section": "Sampling and priors",
+    "text": "Sampling and priors\nEach transit fit has five free parameters: mid-transit time, planet-to-star radius ratio, baseline level, baseline slope, and a factor that scales the flux errors. All five have uniform priors within the limits below. The scale factor is sampled in natural logarithm. The posterior is sampled with emcee (Foreman-Mackey et al., 2013).\n\n\n\n\n\n\n\nBlock\nSetting\nValue\n\n\n\n\npriors\ntime_offset_minutes\n[-60.0, 60.0]\n\n\npriors\nradius_ratio\n[0.05, 0.2]\n\n\npriors\nbaseline_flux\n[0.95, 1.05]\n\n\npriors\nbaseline_slope_per_day\n[-0.1, 0.1]\n\n\npriors\nln_error_scale\n[-2.0, 3.0]\n\n\npriors\nlimb_darkening_q\n[0.0, 1.0]\n\n\nmcmc\nprofile\nproduction\n\n\nmcmc\nwalkers\n32\n\n\nmcmc\nsteps\n5000\n\n\nmcmc\nburn_in\n1000\n\n\nmcmc\nshape_steps\n16000\n\n\nconvergence\nmin_autocorrelation_times\n50\n\n\nconvergence\nacceptance_fraction\n[0.15, 0.7]\n\n\nmodel\nlimb_darkening_law\nquadratic\n\n\nmodel\nsupersample_factor\n3\n\n\nmodel\nfold_bin_minutes\n4.0\n\n\nmodel\neccentricity\n0.0\n\n\nmodel\nomega_degrees\n90.0\n\n\n\n\n\nThe reported time is the posterior median. The uncertainty is half the width of the central 68.27% interval. Every random generator is seeded from the base seed and the epoch, and the seeds are stored in transit_times.csv."
+  },
+  {
+    "objectID": "metodos.html#convergence",
+    "href": "metodos.html#convergence",
+    "title": "Methods",
+    "section": "Convergence",
+    "text": "Convergence\nA chain counts as converged when its length after burn-in is at least the required number of autocorrelation times and the acceptance fraction is inside the limits above.\n\n\n\n\n\n\n\nFit\nConverged\nShortest chain (autocorrelation times)\nAcceptance fraction\n\n\n\n\nIndividual transits\n119 of 119\n61.5\n0.55 to 0.56\n\n\nFolded transit shape\n1 of 1\n113.7\n0.44"
+  },
+  {
+    "objectID": "metodos.html#line-parabola-and-decision-rule",
+    "href": "metodos.html#line-parabola-and-decision-rule",
+    "title": "Methods",
+    "section": "Line, parabola and decision rule",
+    "text": "Line, parabola and decision rule\nBoth curves are weighted least-squares fits to O−C against epoch. When the reduced chi-square is above 1, the coefficient errors are multiplied by its square root. The quadratic coefficient gives the period change per orbit, which is converted to milliseconds per year.\nThe data count as supporting orbital decay only if the period derivative is negative and both thresholds below are met. They are set in the configuration file.\n\n\n\n\n\n\n\nBlock\nSetting\nValue\n\n\n\n\noc\ndetection_sigma\n3.0\n\n\noc\ndelta_bic_threshold\n10.0\n\n\noc\nlarge_oc_minutes\n10.0\n\n\n\n\n\nA second check has no free parameters. The archive T0 and period come from a quadratic fit by Leonardi et al. (2024), so they describe the orbit at T0 and need the decay term from the same paper (their Eq. 4) to predict later transits. The archive table does not list that term."
+  },
+  {
+    "objectID": "metodos.html#validation",
+    "href": "metodos.html#validation",
+    "title": "Methods",
+    "section": "Validation",
+    "text": "Validation\nThe tests inject transits with known times and depths into synthetic light curves, including SPOC-like files with trends, gaps and flagged cadences. They check that the pipeline recovers the injected values within the uncertainties, that an injected decay is detected, and that a constant period is not reported as decay."
+  },
+  {
+    "objectID": "metodos.html#software",
+    "href": "metodos.html#software",
+    "title": "Methods",
+    "section": "Software",
+    "text": "Software\n\n\n\n\n\n\n\nPackage\nVersion\n\n\n\n\npython\n3.12.16\n\n\nlightkurve\n2.6.0\n\n\nastropy\n8.0.3\n\n\nastroquery\n0.4.12\n\n\nnumpy\n2.5.5\n\n\npandas\n2.3.3\n\n\nmatplotlib\n3.11.2\n\n\nscipy\n1.18.1\n\n\nbatman-package\n2.5.3\n\n\nemcee\n3.1.6\n\n\nplotly\n7.3.0"
+  },
+  {
+    "objectID": "dados_e_citacao.html",
+    "href": "dados_e_citacao.html",
+    "title": "Data and citation",
+    "section": "",
+    "text": "The light curves are SPOC products for the TESS mission, from the Mikulski Archive for Space Telescopes (TESS Team, 2021).\n\n\n\n\n\n\n\nSector\nCadence (s)\nPoints\nFlux column\nData release\nSPOC version\nTransits expected\nTransits fitted\n\n\n\n\n20\n120\n18954\nPDCSAP_FLUX\n73\nspoc-5.0.96-20230729\n24\n21\n\n\n43\n120\n17804\nPDCSAP_FLUX\n62\nspoc-5.0.45-20211006\n22\n20\n\n\n44\n120\n17466\nPDCSAP_FLUX\n64\nspoc-5.0.50-20211123\n22\n20\n\n\n45\n120\n18089\nPDCSAP_FLUX\n65\nspoc-5.0.54-20211208\n23\n21\n\n\n71\n120\n18677\nPDCSAP_FLUX\n100\nspoc-5.0.101-20231004\n22\n19\n\n\n72\n120\n18292\nPDCSAP_FLUX\n102\nspoc-5.0.103-20231116\n22\n18\n\n\n\n\n\n\n\nPDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.\n\n\nThe raw files are not in the repository. The pipeline downloads them, and data/manifest.json stores their names and SHA-256 checksums.\nMAST states that most of its data are in the public domain under CC0, and that users are expected to acknowledge the mission (Mikulski Archive for Space Telescopes, n.d.-a). The MIT license of this repository covers the code only."
+  },
+  {
+    "objectID": "dados_e_citacao.html#data",
+    "href": "dados_e_citacao.html#data",
+    "title": "Data and citation",
+    "section": "",
+    "text": "The light curves are SPOC products for the TESS mission, from the Mikulski Archive for Space Telescopes (TESS Team, 2021).\n\n\n\n\n\n\n\nSector\nCadence (s)\nPoints\nFlux column\nData release\nSPOC version\nTransits expected\nTransits fitted\n\n\n\n\n20\n120\n18954\nPDCSAP_FLUX\n73\nspoc-5.0.96-20230729\n24\n21\n\n\n43\n120\n17804\nPDCSAP_FLUX\n62\nspoc-5.0.45-20211006\n22\n20\n\n\n44\n120\n17466\nPDCSAP_FLUX\n64\nspoc-5.0.50-20211123\n22\n20\n\n\n45\n120\n18089\nPDCSAP_FLUX\n65\nspoc-5.0.54-20211208\n23\n21\n\n\n71\n120\n18677\nPDCSAP_FLUX\n100\nspoc-5.0.101-20231004\n22\n19\n\n\n72\n120\n18292\nPDCSAP_FLUX\n102\nspoc-5.0.103-20231116\n22\n18\n\n\n\n\n\n\n\nPDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.\n\n\nThe raw files are not in the repository. The pipeline downloads them, and data/manifest.json stores their names and SHA-256 checksums.\nMAST states that most of its data are in the public domain under CC0, and that users are expected to acknowledge the mission (Mikulski Archive for Space Telescopes, n.d.-a). The MIT license of this repository covers the code only."
+  },
+  {
+    "objectID": "dados_e_citacao.html#limitations",
+    "href": "dados_e_citacao.html#limitations",
+    "title": "Data and citation",
+    "section": "Limitations",
+    "text": "Limitations\n\nShort baseline. The TESS sectors used here cover about four years. Published studies combine more than a decade of transits.\nOne telescope. Occultation times and radial velocities are not analysed. This work cannot separate orbital decay from other causes of a period change, such as apsidal precession.\nShared data. The published ephemeris already includes some TESS transits, so the agreement with it is not a fully independent test.\nFixed shape. All transits share one shape. Uncertainty in that shape is not added to the timing errors. The model is symmetric, so the effect on mid-transit times should be small.\nWhite noise. The error scale absorbs extra scatter, but correlated noise inside a window is not modelled.\nLimb darkening. It was fitted from the data and not compared with published tables, because VizieR was unavailable."
+  },
+  {
+    "objectID": "dados_e_citacao.html#acknowledgements",
+    "href": "dados_e_citacao.html#acknowledgements",
+    "title": "Data and citation",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nTESS, copied from the MAST page (Mikulski Archive for Space Telescopes, n.d.-b), accessed on December 27, 2026 (https://archive.stsci.edu/publishing/mission-acknowledgements):\n\nThis paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555.\n\nNASA Exoplanet Archive, copied from its page (NASA Exoplanet Archive, 2025), accessed on December 27, 2026 (https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html):\n\nThis research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.\n\nLightkurve asks for this citation (Lightkurve Developers, n.d.):\n\nThis research made use of Lightkurve, a Python package for Kepler and TESS data analysis (Lightkurve Collaboration, 2018)."
+  },
+  {
+    "objectID": "dados_e_citacao.html#access-log",
+    "href": "dados_e_citacao.html#access-log",
+    "title": "Data and citation",
+    "section": "Access log",
+    "text": "Access log\nEvery external source that was opened, with its date and status.\n\n\n\n\n\n\n\nurl\naccess_date\nexcerpt_used\nstatus\n\n\n\n\nhttps://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json\n2026-12-27\nWASP-12 b default row (Leonardi et al. 2024, row update 2025-02-12): period, T0, duration, TIC ID, coordinates. Row of Collins et al. 2017: transit shape\nverified\n\n\nhttps://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html\n2026-12-27\nTable name ps; column names checked in TAP_SCHEMA.columns; page last updated 24 July 2026\nverified\n\n\nhttps://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html\n2026-12-27\nStandard acknowledgement text; page last updated 13 August 2025\nverified\n\n\nhttps://mast.stsci.edu/api/v0/invoke\n2026-12-27\nSPOC 120 s light curves of TIC 86396382: sectors 20, 43, 44, 45, 71, 72. Light curve files downloaded\nverified\n\n\nhttps://archive.stsci.edu/publishing/mission-acknowledgements\n2026-12-27\nTESS acknowledgement text\nverified\n\n\nhttps://archive.stsci.edu/publishing/data-use\n2026-12-27\nMost MAST data are in the public domain (CC0); acknowledgement expected\nverified\n\n\nhttps://arxiv.org/html/2402.12120\n2026-12-27\nLeonardi et al. (2024), Eq. (4): T0, P, dP/dE = (-1.082 +/- 0.042)e-9 d/orbit, dP/dt = -31.27 +/- 1.23 ms/yr\nverified\n\n\nhttps://arxiv.org/abs/2402.12120\n2026-12-27\nLeonardi et al. (2024), abstract: dP/dt = -30.72 +/- 2.67\nverified\n\n\nhttps://arxiv.org/abs/1911.09131\n2026-12-27\nYee et al. (2020), abstract: period decrease of 29 +/- 2 ms/yr\nverified\n\n\nhttps://arxiv.org/abs/2012.02211\n2026-12-27\nTurner et al. (2021), abstract: decay rate of 32.53 +/- 1.62 ms/yr\nverified\n\n\nhttps://arxiv.org/abs/2201.08370\n2026-12-27\nWong et al. (2022), abstract: -29.81 +/- 0.94 ms/yr\nverified\n\n\nhttps://api.crossref.org/works/10.1051/0004-6361/202348363\n2026-12-27\nBibliographic metadata of leonardi2024\nverified\n\n\nhttps://api.crossref.org/works/10.3847/2041-8213/ab5c16\n2026-12-27\nBibliographic metadata of yee2020\nverified\n\n\nhttps://api.crossref.org/works/10.3847/1538-3881/abd178\n2026-12-27\nBibliographic metadata of turner2021\nverified\n\n\nhttps://api.crossref.org/works/10.3847/1538-3881/ac5680\n2026-12-27\nBibliographic metadata of wong2022\nverified\n\n\nhttps://api.crossref.org/works/10.3847/1538-3881/153/2/78\n2026-12-27\nBibliographic metadata of collins2017\nverified\n\n\nhttps://api.crossref.org/works/10.3847/PSJ/ade3c2\n2026-12-27\nBibliographic metadata of christiansen2025\nverified\n\n\nhttps://api.crossref.org/works/10.1086/683602\n2026-12-27\nBibliographic metadata of kreidberg2015\nverified\n\n\nhttps://api.crossref.org/works/10.1086/670067\n2026-12-27\nBibliographic metadata of foremanmackey2013\nverified\n\n\nhttps://api.crossref.org/works/10.1093/mnras/stt1435\n2026-12-27\nBibliographic metadata of kipping2013\nverified\n\n\nhttps://api.datacite.org/dois/10.26133/NEA12\n2026-12-27\nTitle and creator of the Planetary Systems Table\nverified\n\n\nhttps://api.datacite.org/dois/10.17909/t9-nmc8-f686\n2026-12-27\nTitle and creator of TESS Light Curves - All Sectors\nverified\n\n\nhttps://lightkurve.github.io/lightkurve/about/citing.html\n2026-12-27\nRequested Lightkurve citation\nverified\n\n\nhttps://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/\n2026-12-27\nDescription of the project; page last updated 14 September 2026\nverified\n\n\nhttps://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl\n2026-12-27\nAPA 7th edition CSL style (CC BY-SA 3.0), saved as site/apa.csl\nverified\n\n\nhttps://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/A%2BA/600/A30\n2026-12-27\nNothing used. Published TESS limb-darkening tables were wanted; limb darkening is fitted from the data instead\nunverified: HTTP 404, 'This page is currently unavailable'\n\n\nhttps://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_tranmid%2Cpl_tranmiderr1%2Cpl_tsystemref%2Cpl_trandur%2Cpl_trandurerr1%2Crowupdate%2Creleasedate+from+ps+where+default_flag%3D1+and+pl_name%3D%27WASP-12+b%27&format=json\n2026-12-27\nPeriod 1.091418901 d; T0 2457607.519305 BJD_TDB; reference Leonardi et al. 2024; row update 2025-02-12\nverified\n\n\nhttps://mast.stsci.edu/api/v0/invoke\n2026-12-27\nSPOC light curve sectors for TIC 86396382: [20, 43, 44, 45, 71, 72]\nverified"
+  },
+  {
+    "objectID": "analise.html",
+    "href": "analise.html",
+    "title": "Analysis",
+    "section": "",
+    "text": "Published T02457607.519305BJD_TDBPublished P1.091418901days, at T0Mean P in TESS data1.09141657± 0.00000010 daysdP/dt, TESS only-20.2± 13.5 ms per yearTransits fitted119SPOC 120 s dataTypical timing error42 smedian per transit"
+  },
+  {
+    "objectID": "analise.html#oc-diagram",
+    "href": "analise.html#oc-diagram",
+    "title": "Analysis",
+    "section": "O−C diagram",
+    "text": "O−C diagram\n\n\n                            \n                                            \n\n\n\n\nThe TESS transit times analysed here do not support, on their own, a detection of orbital decay: the quadratic term has a significance of 1.5 sigma and Delta BIC (line minus parabola) is -2.5. The criteria are a negative period derivative, at least 3 sigma, and Delta BIC of at least 10.\nThe same times agree with the decaying ephemeris published by Leonardi et al. 2024, with no parameter fitted here: the mean residual is -0.07 ± 0.06 (measurement) ± 0.12 (ephemeris) min, and chi-square is 140 for 119 transits. Without the published decay term, chi-square is 2839."
+  },
+  {
+    "objectID": "analise.html#comparison-with-published-decay-rates",
+    "href": "analise.html#comparison-with-published-decay-rates",
+    "title": "Analysis",
+    "section": "Comparison with published decay rates",
+    "text": "Comparison with published decay rates\n\n\n\n\n\n\n\nSource\ndP/dt (ms/yr)\nDifference (sigma)\nStatus\n\n\n\n\nThis work, TESS only\n-20.2 ± 13.5\n\n\n\n\nYee et al. (2020)\n-29.00 ± 2.00\n0.6\nverified (abstract, 2026-12-27)\n\n\nTurner et al. (2021)\n-32.53 ± 1.62\n0.9\nverified (abstract, 2026-12-27)\n\n\nWong et al. (2022)\n-29.81 ± 0.94\n0.7\nverified (abstract, 2026-12-27)\n\n\nLeonardi et al. (2024), new light curves only\n-30.72 ± 2.67\n0.8\nverified (abstract, 2026-12-27)\n\n\nLeonardi et al. (2024), all timings\n-31.27 ± 1.23\n0.8\nverified (full text, Eq. (4), 2026-12-27)\n\n\n\n\n\nThe published rates use many more years of data than this analysis. Turner et al. (2021), Wong et al. (2022) and Leonardi et al. (2024) also include TESS transits, so these comparisons are not fully independent."
+  },
+  {
+    "objectID": "analise.html#residuals-by-sector",
+    "href": "analise.html#residuals-by-sector",
+    "title": "Analysis",
+    "section": "Residuals by sector",
+    "text": "Residuals by sector\nMean difference between the measured times and the published decaying ephemeris. The errors include measurement noise only, not the uncertainty of the ephemeris.\n\n\n\n\n\n\n\nSector\nTransits\nMean residual (min)\n\n\n\n\n20\n21\n+0.36 ± 0.16\n\n\n43\n20\n-0.14 ± 0.16\n\n\n44\n20\n-0.29 ± 0.16\n\n\n45\n21\n+0.19 ± 0.15\n\n\n71\n19\n-0.14 ± 0.16\n\n\n72\n18\n-0.45 ± 0.16\n\n\n\n\n\nThe sector means scatter more than these errors alone predict. Noise that is correlated within a sector is a possible reason. It was not modelled here."
+  },
+  {
+    "objectID": "analise.html#transit-times",
+    "href": "analise.html#transit-times",
+    "title": "Analysis",
+    "section": "Transit times",
+    "text": "Transit times\nSelect a column title to sort.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEpoch\n\n\nMid-transit (BJD_TDB)\n\n\nUncertainty (d)\n\n\nO−C (min)\n\n\nO−C error (min)\n\n\nSector\n\n\n\n\n\n1132\n2458843.00479\n0.00048\n-1.03\n0.69\n20\n\n\n1133\n2458844.09667\n0.00053\n-0.36\n0.77\n20\n\n\n1134\n2458845.18794\n0.00051\n-0.57\n0.73\n20\n\n\n1135\n2458846.27973\n0.00052\n-0.04\n0.74\n20\n\n\n1136\n2458847.37077\n0.00053\n-0.59\n0.76\n20\n\n\n1137\n2458848.46243\n0.00049\n-0.23\n0.71\n20\n\n\n1138\n2458849.55304\n0.00047\n-1.40\n0.67\n20\n\n\n1139\n2458850.64489\n0.00049\n-0.78\n0.71\n20\n\n\n1140\n2458851.73573\n0.00053\n-1.61\n0.76\n20\n\n\n1141\n2458852.82815\n0.00043\n-0.17\n0.62\n20\n\n\n1142\n2458853.91933\n0.00048\n-0.52\n0.69\n20\n\n\n1146\n2458858.28472\n0.00057\n-0.93\n0.83\n20\n\n\n1147\n2458859.37716\n0.00051\n0.55\n0.73\n20\n\n\n1148\n2458860.46834\n0.00047\n0.19\n0.68\n20\n\n\n1149\n2458861.55818\n0.00048\n-2.07\n0.69\n20\n\n\n1150\n2458862.65048\n0.00055\n-0.81\n0.79\n20\n\n\n1151\n2458863.74180\n0.00054\n-0.95\n0.78\n20\n\n\n1152\n2458864.83392\n0.00044\n0.06\n0.64\n20\n\n\n1153\n2458865.92431\n0.00045\n-1.43\n0.66\n20\n\n\n1154\n2458867.01620\n0.00051\n-0.74\n0.73\n20\n\n\n1155\n2458868.10768\n0.00047\n-0.65\n0.67\n20\n\n\n1711\n2459474.93456\n0.00052\n-3.58\n0.74\n43\n\n\n1712\n2459476.02703\n0.00048\n-2.07\n0.69\n43\n\n\n1713\n2459477.11837\n0.00048\n-2.18\n0.69\n43\n\n\n1714\n2459478.20909\n0.00048\n-3.19\n0.70\n43\n\n\n1715\n2459479.30097\n0.00045\n-2.52\n0.64\n43\n\n\n1716\n2459480.39271\n0.00046\n-2.06\n0.67\n43\n\n\n1717\n2459481.48361\n0.00046\n-2.81\n0.67\n43\n\n\n1718\n2459482.57484\n0.00051\n-3.08\n0.73\n43\n\n\n1719\n2459483.66706\n0.00049\n-1.93\n0.71\n43\n\n\n1720\n2459484.75811\n0.00048\n-2.46\n0.70\n43\n\n\n1723\n2459488.03330\n0.00049\n-1.11\n0.71\n43\n\n\n1724\n2459489.12308\n0.00050\n-3.47\n0.73\n43\n\n\n1725\n2459490.21525\n0.00043\n-2.39\n0.62\n43\n\n\n1726\n2459491.30639\n0.00047\n-2.79\n0.67\n43\n\n\n1727\n2459492.39830\n0.00051\n-2.08\n0.73\n43\n\n\n1728\n2459493.48911\n0.00047\n-2.96\n0.68\n43\n\n\n1729\n2459494.58095\n0.00050\n-2.35\n0.72\n43\n\n\n1730\n2459495.67252\n0.00050\n-2.13\n0.72\n43\n\n\n1731\n2459496.76402\n0.00049\n-2.02\n0.70\n43\n\n\n1732\n2459497.85547\n0.00049\n-1.98\n0.71\n43\n\n\n1735\n2459501.12945\n0.00053\n-2.38\n0.76\n44\n\n\n1736\n2459502.22088\n0.00046\n-2.36\n0.67\n44\n\n\n1737\n2459503.31264\n0.00051\n-1.87\n0.73\n44\n\n\n1738\n2459504.40334\n0.00046\n-2.90\n0.67\n44\n\n\n1739\n2459505.49465\n0.00054\n-3.05\n0.77\n44\n\n\n1740\n2459506.58610\n0.00048\n-3.02\n0.70\n44\n\n\n1741\n2459507.67786\n0.00047\n-2.53\n0.68\n44\n\n\n1742\n2459508.76980\n0.00048\n-1.77\n0.69\n44\n\n\n1743\n2459509.86054\n0.00048\n-2.76\n0.69\n44\n\n\n1744\n2459510.95190\n0.00055\n-2.83\n0.79\n44\n\n\n1747\n2459514.22586\n0.00050\n-3.26\n0.72\n44\n\n\n1748\n2459515.31736\n0.00052\n-3.14\n0.75\n44\n\n\n1749\n2459516.40895\n0.00049\n-2.90\n0.71\n44\n\n\n1750\n2459517.50080\n0.00055\n-2.28\n0.79\n44\n\n\n1751\n2459518.59241\n0.00047\n-2.00\n0.67\n44\n\n\n1752\n2459519.68218\n0.00055\n-4.37\n0.79\n44\n\n\n1753\n2459520.77504\n0.00042\n-2.30\n0.61\n44\n\n\n1754\n2459521.86609\n0.00045\n-2.83\n0.65\n44\n\n\n1755\n2459522.95721\n0.00051\n-3.26\n0.73\n44\n\n\n1756\n2459524.04942\n0.00046\n-2.13\n0.66\n44\n\n\n1758\n2459526.23229\n0.00052\n-2.08\n0.75\n45\n\n\n1759\n2459527.32340\n0.00047\n-2.52\n0.68\n45\n\n\n1760\n2459528.41506\n0.00050\n-2.18\n0.73\n45\n\n\n1761\n2459529.50648\n0.00054\n-2.17\n0.77\n45\n\n\n1762\n2459530.59826\n0.00050\n-1.65\n0.72\n45\n\n\n1763\n2459531.68974\n0.00050\n-1.57\n0.71\n45\n\n\n1764\n2459532.78044\n0.00043\n-2.60\n0.62\n45\n\n\n1765\n2459533.87185\n0.00047\n-2.62\n0.67\n45\n\n\n1766\n2459534.96451\n0.00045\n-0.83\n0.65\n45\n\n\n1767\n2459536.05472\n0.00050\n-2.57\n0.72\n45\n\n\n1768\n2459537.14689\n0.00048\n-1.48\n0.69\n45\n\n\n1771\n2459540.42029\n0.00049\n-2.72\n0.70\n45\n\n\n1772\n2459541.51151\n0.00043\n-3.01\n0.63\n45\n\n\n1773\n2459542.60437\n0.00048\n-0.93\n0.69\n45\n\n\n1774\n2459543.69498\n0.00044\n-2.09\n0.64\n45\n\n\n1775\n2459544.78537\n0.00047\n-3.57\n0.68\n45\n\n\n1776\n2459545.87710\n0.00047\n-3.14\n0.67\n45\n\n\n1777\n2459546.96850\n0.00046\n-3.16\n0.66\n45\n\n\n1778\n2459548.06088\n0.00051\n-1.77\n0.74\n45\n\n\n1779\n2459549.15188\n0.00047\n-2.38\n0.67\n45\n\n\n1780\n2459550.24379\n0.00053\n-1.66\n0.76\n45\n\n\n2408\n2460235.65267\n0.00045\n-4.83\n0.64\n71\n\n\n2409\n2460236.74440\n0.00052\n-4.38\n0.76\n71\n\n\n2410\n2460237.83641\n0.00047\n-3.52\n0.67\n71\n\n\n2411\n2460238.92665\n0.00050\n-5.22\n0.73\n71\n\n\n2412\n2460240.01834\n0.00046\n-4.83\n0.67\n71\n\n\n2413\n2460241.10967\n0.00049\n-4.96\n0.70\n71\n\n\n2414\n2460242.20100\n0.00053\n-5.09\n0.76\n71\n\n\n2415\n2460243.29248\n0.00045\n-5.00\n0.65\n71\n\n\n2416\n2460244.38394\n0.00050\n-4.93\n0.72\n71\n\n\n2417\n2460245.47553\n0.00056\n-4.69\n0.81\n71\n\n\n2421\n2460249.84222\n0.00049\n-3.23\n0.70\n71\n\n\n2422\n2460250.93198\n0.00047\n-5.63\n0.67\n71\n\n\n2423\n2460252.02387\n0.00044\n-4.95\n0.63\n71\n\n\n2424\n2460253.11642\n0.00058\n-3.32\n0.84\n71\n\n\n2425\n2460254.20637\n0.00048\n-5.43\n0.69\n71\n\n\n2426\n2460255.29742\n0.00045\n-5.96\n0.65\n71\n\n\n2427\n2460256.39043\n0.00044\n-3.67\n0.63\n71\n\n\n2428\n2460257.48149\n0.00053\n-4.18\n0.76\n71\n\n\n2429\n2460258.57245\n0.00047\n-4.85\n0.68\n71\n\n\n2433\n2460262.93745\n0.00052\n-5.81\n0.76\n72\n\n\n2434\n2460264.02949\n0.00045\n-4.92\n0.65\n72\n\n\n2435\n2460265.12163\n0.00044\n-3.89\n0.63\n72\n\n\n2436\n2460266.21143\n0.00048\n-6.21\n0.69\n72\n\n\n2437\n2460267.30367\n0.00046\n-5.04\n0.66\n72\n\n\n2438\n2460268.39552\n0.00042\n-4.41\n0.61\n72\n\n\n2439\n2460269.48666\n0.00044\n-4.82\n0.63\n72\n\n\n2440\n2460270.57736\n0.00046\n-5.86\n0.67\n72\n\n\n2441\n2460271.66816\n0.00047\n-6.74\n0.67\n72\n\n\n2442\n2460272.76054\n0.00045\n-5.36\n0.65\n72\n\n\n2445\n2460276.03536\n0.00050\n-4.55\n0.72\n72\n\n\n2446\n2460277.12684\n0.00048\n-4.45\n0.69\n72\n\n\n2447\n2460278.21862\n0.00047\n-3.93\n0.68\n72\n\n\n2449\n2460280.40039\n0.00047\n-5.48\n0.67\n72\n\n\n2450\n2460281.49282\n0.00041\n-4.03\n0.59\n72\n\n\n2451\n2460282.58417\n0.00047\n-4.13\n0.67\n72\n\n\n2452\n2460283.67416\n0.00045\n-6.18\n0.65\n72\n\n\n2453\n2460284.76543\n0.00043\n-6.39\n0.63\n72"
+  },
+  {
+    "objectID": "analise.html#transit-gallery",
+    "href": "analise.html#transit-gallery",
+    "title": "Analysis",
+    "section": "Transit gallery",
+    "text": "Transit gallery\nEach panel is one transit. Points are TESS data averaged in short bins for display. The fits use the original 120 s data.\n\nSector 20Sector 43Sector 44Sector 45Sector 71Sector 72"
+  },
+  {
+    "objectID": "analise.html#transits-that-were-not-fitted",
+    "href": "analise.html#transits-that-were-not-fitted",
+    "title": "Analysis",
+    "section": "Transits that were not fitted",
+    "text": "Transits that were not fitted\nThese predicted transits fall in data gaps or have too few good cadences.\n\n\n\n\n\n\n\nSector\nEpoch\nReason\n\n\n\n\n20\n1143\nwindow coverage 0.10\n\n\n20\n1144\nwindow coverage 0.00\n\n\n20\n1145\nwindow coverage 0.00\n\n\n43\n1721\nwindow coverage 0.00\n\n\n43\n1722\nwindow coverage 0.00\n\n\n44\n1745\nwindow coverage 0.00\n\n\n44\n1746\nwindow coverage 0.00\n\n\n45\n1769\nwindow coverage 0.00\n\n\n45\n1770\nwindow coverage 0.00\n\n\n71\n2418\nwindow coverage 0.00\n\n\n71\n2419\nwindow coverage 0.00\n\n\n71\n2420\nwindow coverage 0.00\n\n\n72\n2432\nwindow coverage 0.66\n\n\n72\n2443\nwindow coverage 0.00\n\n\n72\n2444\nwindow coverage 0.00\n\n\n72\n2448\nwindow coverage 0.55"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Transit timing of WASP-12 b with TESS",
+    "section": "",
+    "text": "WASP-12 b is a hot Jupiter that passes in front of its star about once every 1.09 days. This project measures when each transit happens in public TESS light curves and compares it with the published prediction. The difference is called O−C: observed minus calculated.\nThe orbit of WASP-12 b is already known to be shrinking (Leonardi et al., 2024; Turner et al., 2021; Wong et al., 2022; Yee et al., 2020). This site makes no discovery claim. It checks what an independent, reproducible measurement of the TESS data shows. NASA’s Exoplanet Watch project collects transit observations from volunteers (NASA, 2026), and mid-transit times are the same kind of measurement."
+  },
+  {
+    "objectID": "index.html#result",
+    "href": "index.html#result",
+    "title": "Transit timing of WASP-12 b with TESS",
+    "section": "Result",
+    "text": "Result\n\n\nThe TESS transit times analysed here do not support, on their own, a detection of orbital decay: the quadratic term has a significance of 1.5 sigma and Delta BIC (line minus parabola) is -2.5. The criteria are a negative period derivative, at least 3 sigma, and Delta BIC of at least 10.\nThe same times agree with the decaying ephemeris published by Leonardi et al. 2024, with no parameter fitted here: the mean residual is -0.07 ± 0.06 (measurement) ± 0.12 (ephemeris) min, and chi-square is 140 for 119 transits. Without the published decay term, chi-square is 2839.\n\n\n\n\n                            \n                                            \n\n\nZero is the published T0 and period with no decay term. Points below zero are transits that arrive early. The dotted curve is the published decay, drawn without any fit to these points."
+  },
+  {
+    "objectID": "index.html#target",
+    "href": "index.html#target",
+    "title": "Transit timing of WASP-12 b with TESS",
+    "section": "Target",
+    "text": "Target\n\n\nPublished T02457607.519305BJD_TDBPublished P1.091418901days, at T0Mean P in TESS data1.09141657± 0.00000010 daysdP/dt, TESS only-20.2± 13.5 ms per yearTransits fitted119SPOC 120 s dataTypical timing error42 smedian per transit\n\n\nThe published values are the default parameter set of the NASA Exoplanet Archive (NASA Exoplanet Science Institute, 2020), which comes from Leonardi et al. (2024)."
+  }
+]
