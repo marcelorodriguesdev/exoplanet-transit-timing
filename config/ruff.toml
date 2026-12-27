@@ -1,0 +1,12 @@
+line-length = 88
+target-version = "py312"
+
+[lint]
+select = ["E", "W", "F", "I", "B", "UP", "D", "ANN", "T20"]
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.per-file-ignores]
+"**/tests/*" = ["D", "ANN"]
+"*.ipynb" = ["D", "ANN", "T20"]
