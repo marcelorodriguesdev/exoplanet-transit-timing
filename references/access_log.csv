@@ -1,0 +1,27 @@
+url,access_date,excerpt_used,status
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json,2026-12-27,"WASP-12 b default row (Leonardi et al. 2024, row update 2025-02-12): period, T0, duration, TIC ID, coordinates. Row of Collins et al. 2017: transit shape",verified
+https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html,2026-12-27,Table name ps; column names checked in TAP_SCHEMA.columns; page last updated 24 July 2026,verified
+https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html,2026-12-27,Standard acknowledgement text; page last updated 13 August 2025,verified
+https://mast.stsci.edu/api/v0/invoke,2026-12-27,"SPOC 120 s light curves of TIC 86396382: sectors 20, 43, 44, 45, 71, 72. Light curve files downloaded",verified
+https://archive.stsci.edu/publishing/mission-acknowledgements,2026-12-27,TESS acknowledgement text,verified
+https://archive.stsci.edu/publishing/data-use,2026-12-27,Most MAST data are in the public domain (CC0); acknowledgement expected,verified
+https://arxiv.org/html/2402.12120,2026-12-27,"Leonardi et al. (2024), Eq. (4): T0, P, dP/dE = (-1.082 +/- 0.042)e-9 d/orbit, dP/dt = -31.27 +/- 1.23 ms/yr",verified
+https://arxiv.org/abs/2402.12120,2026-12-27,"Leonardi et al. (2024), abstract: dP/dt = -30.72 +/- 2.67",verified
+https://arxiv.org/abs/1911.09131,2026-12-27,"Yee et al. (2020), abstract: period decrease of 29 +/- 2 ms/yr",verified
+https://arxiv.org/abs/2012.02211,2026-12-27,"Turner et al. (2021), abstract: decay rate of 32.53 +/- 1.62 ms/yr",verified
+https://arxiv.org/abs/2201.08370,2026-12-27,"Wong et al. (2022), abstract: -29.81 +/- 0.94 ms/yr",verified
+https://api.crossref.org/works/10.1051/0004-6361/202348363,2026-12-27,Bibliographic metadata of leonardi2024,verified
+https://api.crossref.org/works/10.3847/2041-8213/ab5c16,2026-12-27,Bibliographic metadata of yee2020,verified
+https://api.crossref.org/works/10.3847/1538-3881/abd178,2026-12-27,Bibliographic metadata of turner2021,verified
+https://api.crossref.org/works/10.3847/1538-3881/ac5680,2026-12-27,Bibliographic metadata of wong2022,verified
+https://api.crossref.org/works/10.3847/1538-3881/153/2/78,2026-12-27,Bibliographic metadata of collins2017,verified
+https://api.crossref.org/works/10.3847/PSJ/ade3c2,2026-12-27,Bibliographic metadata of christiansen2025,verified
+https://api.crossref.org/works/10.1086/683602,2026-12-27,Bibliographic metadata of kreidberg2015,verified
+https://api.crossref.org/works/10.1086/670067,2026-12-27,Bibliographic metadata of foremanmackey2013,verified
+https://api.crossref.org/works/10.1093/mnras/stt1435,2026-12-27,Bibliographic metadata of kipping2013,verified
+https://api.datacite.org/dois/10.26133/NEA12,2026-12-27,Title and creator of the Planetary Systems Table,verified
+https://api.datacite.org/dois/10.17909/t9-nmc8-f686,2026-12-27,Title and creator of TESS Light Curves - All Sectors,verified
+https://lightkurve.github.io/lightkurve/about/citing.html,2026-12-27,Requested Lightkurve citation,verified
+https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/,2026-12-27,Description of the project; page last updated 14 September 2026,verified
+https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl,2026-12-27,"APA 7th edition CSL style (CC BY-SA 3.0), saved as site/apa.csl",verified
+https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/A%2BA/600/A30,2026-12-27,Nothing used. Published TESS limb-darkening tables were wanted; limb darkening is fitted from the data instead,"unverified: HTTP 404, 'This page is currently unavailable'"

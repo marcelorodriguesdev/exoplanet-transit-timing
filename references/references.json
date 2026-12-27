@@ -1,0 +1,699 @@
+[
+  {
+    "id": "leonardi2024",
+    "type": "article-journal",
+    "title": "TASTE V. A new ground-based investigation of orbital decay in the ultra-hot Jupiter WASP-12b",
+    "author": [
+      {
+        "family": "Leonardi",
+        "given": "P."
+      },
+      {
+        "family": "Nascimbeni",
+        "given": "V."
+      },
+      {
+        "family": "Granata",
+        "given": "V."
+      },
+      {
+        "family": "Malavolta",
+        "given": "L."
+      },
+      {
+        "family": "Borsato",
+        "given": "L."
+      },
+      {
+        "family": "Biazzo",
+        "given": "K."
+      },
+      {
+        "family": "Lanza",
+        "given": "A. F."
+      },
+      {
+        "family": "Desidera",
+        "given": "S."
+      },
+      {
+        "family": "Piotto",
+        "given": "G."
+      },
+      {
+        "family": "Nardiello",
+        "given": "D."
+      },
+      {
+        "family": "Damasso",
+        "given": "M."
+      },
+      {
+        "family": "Cunial",
+        "given": "A."
+      },
+      {
+        "family": "Bedin",
+        "given": "L. R."
+      }
+    ],
+    "container-title": "Astronomy & Astrophysics",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "volume": "686",
+    "DOI": "10.1051/0004-6361/202348363",
+    "URL": "https://doi.org/10.1051/0004-6361/202348363",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "number": "A84"
+  },
+  {
+    "id": "yee2020",
+    "type": "article-journal",
+    "title": "The orbit of WASP-12b is decaying",
+    "author": [
+      {
+        "family": "Yee",
+        "given": "Samuel W."
+      },
+      {
+        "family": "Winn",
+        "given": "Joshua N."
+      },
+      {
+        "family": "Knutson",
+        "given": "Heather A."
+      },
+      {
+        "family": "Patra",
+        "given": "Kishore C."
+      },
+      {
+        "family": "Vissapragada",
+        "given": "Shreyas"
+      },
+      {
+        "family": "Zhang",
+        "given": "Michael M."
+      },
+      {
+        "family": "Holman",
+        "given": "Matthew J."
+      },
+      {
+        "family": "Shporer",
+        "given": "Avi"
+      },
+      {
+        "family": "Wright",
+        "given": "Jason T."
+      }
+    ],
+    "container-title": "The Astrophysical Journal Letters",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "volume": "888",
+    "DOI": "10.3847/2041-8213/ab5c16",
+    "URL": "https://doi.org/10.3847/2041-8213/ab5c16",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "1",
+    "number": "L5"
+  },
+  {
+    "id": "turner2021",
+    "type": "article-journal",
+    "title": "Decaying orbit of the hot Jupiter WASP-12b: Confirmation with TESS observations",
+    "author": [
+      {
+        "family": "Turner",
+        "given": "Jake D."
+      },
+      {
+        "family": "Ridden-Harper",
+        "given": "Andrew"
+      },
+      {
+        "family": "Jayawardhana",
+        "given": "Ray"
+      }
+    ],
+    "container-title": "The Astronomical Journal",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "volume": "161",
+    "DOI": "10.3847/1538-3881/abd178",
+    "URL": "https://doi.org/10.3847/1538-3881/abd178",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "2",
+    "number": "72"
+  },
+  {
+    "id": "wong2022",
+    "type": "article-journal",
+    "title": "TESS revisits WASP-12: Updated orbital decay rate and constraints on atmospheric variability",
+    "author": [
+      {
+        "family": "Wong",
+        "given": "Ian"
+      },
+      {
+        "family": "Shporer",
+        "given": "Avi"
+      },
+      {
+        "family": "Vissapragada",
+        "given": "Shreyas"
+      },
+      {
+        "family": "Greklek-McKeon",
+        "given": "Michael"
+      },
+      {
+        "family": "Knutson",
+        "given": "Heather A."
+      },
+      {
+        "family": "Winn",
+        "given": "Joshua N."
+      },
+      {
+        "family": "Benneke",
+        "given": "Björn"
+      }
+    ],
+    "container-title": "The Astronomical Journal",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "volume": "163",
+    "DOI": "10.3847/1538-3881/ac5680",
+    "URL": "https://doi.org/10.3847/1538-3881/ac5680",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "4",
+    "number": "175"
+  },
+  {
+    "id": "collins2017",
+    "type": "article-journal",
+    "title": "Transit timing variation measurements of WASP-12b and Qatar-1b: No evidence of additional planets",
+    "author": [
+      {
+        "family": "Collins",
+        "given": "Karen A."
+      },
+      {
+        "family": "Kielkopf",
+        "given": "John F."
+      },
+      {
+        "family": "Stassun",
+        "given": "Keivan G."
+      }
+    ],
+    "container-title": "The Astronomical Journal",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "153",
+    "DOI": "10.3847/1538-3881/153/2/78",
+    "URL": "https://doi.org/10.3847/1538-3881/153/2/78",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "2",
+    "number": "78"
+  },
+  {
+    "id": "christiansen2025",
+    "type": "article-journal",
+    "title": "The NASA Exoplanet Archive and Exoplanet Follow-up Observing Program: Data, tools, and usage",
+    "author": [
+      {
+        "family": "Christiansen",
+        "given": "Jessie L."
+      },
+      {
+        "family": "McElroy",
+        "given": "Douglas L."
+      },
+      {
+        "family": "Harbut",
+        "given": "Marcy"
+      },
+      {
+        "family": "Ciardi",
+        "given": "David R."
+      },
+      {
+        "family": "Crane",
+        "given": "Megan"
+      },
+      {
+        "family": "Good",
+        "given": "John"
+      },
+      {
+        "family": "Hardegree-Ullman",
+        "given": "Kevin K."
+      },
+      {
+        "family": "Kesseli",
+        "given": "Aurora Y."
+      },
+      {
+        "family": "Lund",
+        "given": "Michael B."
+      },
+      {
+        "family": "Lynn",
+        "given": "Meca"
+      },
+      {
+        "family": "Muthiar",
+        "given": "Ananda"
+      },
+      {
+        "family": "Nilsson",
+        "given": "Ricky"
+      },
+      {
+        "family": "Oluyide",
+        "given": "Toba"
+      },
+      {
+        "family": "Papin",
+        "given": "Michael"
+      },
+      {
+        "family": "Rivera",
+        "given": "Amalia"
+      },
+      {
+        "family": "Swain",
+        "given": "Melanie"
+      },
+      {
+        "family": "Susemiehl",
+        "given": "Nicholas D."
+      },
+      {
+        "family": "Tam",
+        "given": "Raymond"
+      },
+      {
+        "family": "van Eyken",
+        "given": "Julian"
+      },
+      {
+        "family": "Beichman",
+        "given": "Charles"
+      }
+    ],
+    "container-title": "The Planetary Science Journal",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "6",
+    "DOI": "10.3847/PSJ/ade3c2",
+    "URL": "https://doi.org/10.3847/PSJ/ade3c2",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "8",
+    "number": "186"
+  },
+  {
+    "id": "kreidberg2015",
+    "type": "article-journal",
+    "title": "batman: BAsic Transit Model cAlculatioN in Python",
+    "author": [
+      {
+        "family": "Kreidberg",
+        "given": "Laura"
+      }
+    ],
+    "container-title": "Publications of the Astronomical Society of the Pacific",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "volume": "127",
+    "page": "1161-1165",
+    "DOI": "10.1086/683602",
+    "URL": "https://doi.org/10.1086/683602",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "957"
+  },
+  {
+    "id": "foremanmackey2013",
+    "type": "article-journal",
+    "title": "emcee: The MCMC hammer",
+    "author": [
+      {
+        "family": "Foreman-Mackey",
+        "given": "Daniel"
+      },
+      {
+        "family": "Hogg",
+        "given": "David W."
+      },
+      {
+        "family": "Lang",
+        "given": "Dustin"
+      },
+      {
+        "family": "Goodman",
+        "given": "Jonathan"
+      }
+    ],
+    "container-title": "Publications of the Astronomical Society of the Pacific",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "volume": "125",
+    "page": "306-312",
+    "DOI": "10.1086/670067",
+    "URL": "https://doi.org/10.1086/670067",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "925"
+  },
+  {
+    "id": "kipping2013",
+    "type": "article-journal",
+    "title": "Efficient, uninformative sampling of limb darkening coefficients for two-parameter laws",
+    "author": [
+      {
+        "family": "Kipping",
+        "given": "David M."
+      }
+    ],
+    "container-title": "Monthly Notices of the Royal Astronomical Society",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "volume": "435",
+    "page": "2152-2160",
+    "DOI": "10.1093/mnras/stt1435",
+    "URL": "https://doi.org/10.1093/mnras/stt1435",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issue": "3"
+  },
+  {
+    "id": "lightkurve",
+    "type": "webpage",
+    "title": "Citing Lightkurve & its dependencies",
+    "author": [
+      {
+        "literal": "Lightkurve Developers"
+      }
+    ],
+    "container-title": "Lightkurve",
+    "URL": "https://lightkurve.github.io/lightkurve/about/citing.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nea-ps",
+    "type": "webpage",
+    "title": "Planetary systems table",
+    "author": [
+      {
+        "literal": "NASA Exoplanet Science Institute"
+      }
+    ],
+    "container-title": "NASA Exoplanet Archive",
+    "URL": "https://doi.org/10.26133/NEA12",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nea-tap",
+    "type": "webpage",
+    "title": "Retrieving Exoplanet Archive data with Table Access Protocol",
+    "author": [
+      {
+        "literal": "NASA Exoplanet Archive"
+      }
+    ],
+    "URL": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          24
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nea-ack",
+    "type": "webpage",
+    "title": "Acknowledging the NASA Exoplanet Archive in publications",
+    "author": [
+      {
+        "literal": "NASA Exoplanet Archive"
+      }
+    ],
+    "URL": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mast-tess",
+    "type": "webpage",
+    "title": "TESS light curves - all sectors",
+    "author": [
+      {
+        "literal": "TESS Team"
+      }
+    ],
+    "container-title": "Mikulski Archive for Space Telescopes",
+    "URL": "https://doi.org/10.17909/t9-nmc8-f686",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mast-ack",
+    "type": "webpage",
+    "title": "Mission acknowledgements",
+    "author": [
+      {
+        "literal": "Mikulski Archive for Space Telescopes"
+      }
+    ],
+    "container-title": "Space Telescope Science Institute",
+    "URL": "https://archive.stsci.edu/publishing/mission-acknowledgements",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mast-policy",
+    "type": "webpage",
+    "title": "MAST data use policy",
+    "author": [
+      {
+        "literal": "Mikulski Archive for Space Telescopes"
+      }
+    ],
+    "container-title": "Space Telescope Science Institute",
+    "URL": "https://archive.stsci.edu/publishing/data-use",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    }
+  },
+  {
+    "id": "exoplanet-watch",
+    "type": "webpage",
+    "title": "Exoplanet Watch overview",
+    "author": [
+      {
+        "literal": "NASA"
+      }
+    ],
+    "container-title": "NASA Science",
+    "URL": "https://science.nasa.gov/citizen-science/exoplanet-watch/exoplanet-watch-overview/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          14
+        ]
+      ]
+    }
+  }
+]
