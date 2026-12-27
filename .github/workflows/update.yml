@@ -107,7 +107,7 @@ jobs:
     if: needs.analyze.outputs.changed == 'true'
     runs-on: ubuntu-latest
     # Approve this job only after the pull request is merged.
-    environment: publicacao
+    environment: production
     permissions:
       contents: write
       pull-requests: read
