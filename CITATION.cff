@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it with these metadata."
+title: "WASP-12 b transit timing with TESS"
+type: software
+authors:
+  - family-names: "<your family name>"
+    given-names: "<your given name>"
+    orcid: "https://orcid.org/<your ORCID>"
+version: "0.1.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/<user>/<repo>"
