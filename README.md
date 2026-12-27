@@ -2,8 +2,8 @@
 
 This project measures the transit times of the exoplanet WASP-12 b in public TESS light curves and compares them with the published ephemeris.
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/<user>/<repo>/HEAD)
-[Project site](https://<user>.github.io/<repo>/)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/marcelorodriguesdev/exoplanet-transit-timing/HEAD)
+[Project site](https://marcelorodriguesdev.github.io/exoplanet-transit-timing/)
 
 ![O−C diagram: TESS transits of WASP-12 b arrive progressively earlier than a constant-period prediction](results/oc_diagram.png)
 
