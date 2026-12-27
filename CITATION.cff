@@ -3,7 +3,7 @@ message: "If you use this project, please cite it with these metadata."
 title: "WASP-12 b transit timing with TESS"
 type: software
 authors:
-  - family-names: "Rodrigues"
+  - family-names: "Rodrigues Silva"
     given-names: "Marcelo"
 version: "0.1.0"
 date-released: "2026-12-27"
