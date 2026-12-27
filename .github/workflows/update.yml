@@ -2,15 +2,35 @@ name: Update analysis
 
 on:
   workflow_dispatch:
-  # uncomment to enable the weekly schedule only after reviewing the first manual run
-  # schedule:
-  #   - cron: "0 6 * * 1"
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
 
 jobs:
+  # A second update would repeat the one that still waits for review.
+  look-for-open-update:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      count: ${{ steps.search.outputs.count }}
+    steps:
+      - id: search
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(gh pr list --state open --limit 100 --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("update/"))] | length')
+          echo "Open update pull requests: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
   analyze:
+    needs: look-for-open-update
+    if: needs.look-for-open-update.outputs.count == '0'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -68,6 +88,19 @@ jobs:
           git push origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" \
             --title "Update results for ${BRANCH#update/}" --body-file "$REPORT"
+      - name: Notify the repository owner
+        if: steps.report.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ steps.report.outputs.branch }}
+        run: |
+          # Both actions make GitHub send the owner a notification.
+          number=$(gh pr view "$BRANCH" --json number --jq .number)
+          gh api "repos/$REPO/issues/$number/assignees" -f "assignees[]=$OWNER"
+          gh api "repos/$REPO/pulls/$number/requested_reviewers" \
+            -f "reviewers[]=$OWNER"
 
   publish:
     needs: analyze
