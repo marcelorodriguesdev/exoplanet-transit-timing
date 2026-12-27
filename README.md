@@ -67,12 +67,14 @@ Every constant is in `config/analysis.json`. Every target value is in `config/ta
 
 ## Automatic updates
 
-The workflow `.github/workflows/update.yml` looks for new SPOC sectors and for a new default ephemeris. It runs only when you start it by hand, and its weekly schedule is commented out.
+The workflow `.github/workflows/update.yml` looks for new SPOC sectors and for a new default ephemeris. It runs on day 1 of each month at 06:00 UTC, and you can also start it by hand. It does nothing while an earlier update pull request is still open.
 
-- The job `analyze` measures new sectors, writes `results/diff_YYYY-MM-DD.md` and opens a pull request. It publishes nothing.
+- The job `analyze` measures new sectors, writes `results/diff_YYYY-MM-DD.md` and opens a pull request. It publishes nothing. It assigns the pull request to the repository owner and requests a review, so GitHub notifies the owner.
 - The job `publish` waits for approval, checks that the pull request is merged, and then publishes the site from `main`.
 
 The first job uses short MCMC chains (`TRANSIT_MCMC_PROFILE=ci`), which are too short to pass the convergence check. The report counts the transits affected. Before you merge, check out the branch, run `python -m src.run_all`, and commit the new results.
+
+GitHub disables the schedule of a public repository after 60 days without activity. If that happens, enable the workflow again in the Actions tab.
 
 ### Manual setup
 
