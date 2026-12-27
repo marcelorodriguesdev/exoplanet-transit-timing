@@ -1,0 +1,26 @@
+{
+  "values": {
+    "radius_ratio": 0.11634888503700158,
+    "scaled_semi_major_axis": 3.0253976115656567,
+    "impact_parameter": 0.3715441280128822,
+    "u1": 0.23635002425983642,
+    "u2": 0.2704966881951201
+  },
+  "uncertainties": {
+    "radius_ratio": 0.00043151203968078773,
+    "scaled_semi_major_axis": 0.018931727192529186,
+    "impact_parameter": 0.019993181291945758,
+    "u1": 0.04941737405183377,
+    "u2": 0.09621782513763834
+  },
+  "diagnostics": {
+    "max_autocorrelation_time": 131.9186992978189,
+    "chain_length_in_tau": 113.70639704486538,
+    "acceptance_fraction": 0.439646484375,
+    "converged": true
+  },
+  "seed": [
+    20261227,
+    0
+  ]
+}

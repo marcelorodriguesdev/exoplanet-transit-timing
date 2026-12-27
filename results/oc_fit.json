@@ -1,0 +1,178 @@
+{
+  "n_transits": 119,
+  "linear": {
+    "reference_epoch": 1868,
+    "coefficients": [
+      -2.947820403423286,
+      -0.0033513201968191244
+    ],
+    "formal_errors": [
+      0.06350800001413663,
+      0.00014243843003912404
+    ],
+    "scaled_errors": [
+      0.06697104829451671,
+      0.00015020550127577495
+    ],
+    "error_scale": 1.0545293235436357,
+    "chi2": 130.10775502296758,
+    "dof": 117,
+    "reduced_chi2": 1.112032094213398,
+    "bic": 139.66600200919063
+  },
+  "quadratic": {
+    "reference_epoch": 1868,
+    "coefficients": [
+      -2.8480058482395187,
+      -0.00336759564469917,
+      -5.020889769872304e-07
+    ],
+    "formal_errors": [
+      0.08993454773129278,
+      0.00014281637747753538,
+      3.2031695516386426e-07
+    ],
+    "scaled_errors": [
+      0.0943429146569585,
+      0.00014981687962934963,
+      3.3601809234079585e-07
+    ],
+    "error_scale": 1.0490175025824011,
+    "chi2": 127.65077560400928,
+    "dof": 116,
+    "reduced_chi2": 1.100437720724218,
+    "bic": 141.98814608334388
+  },
+  "linear_ephemeris": {
+    "epoch": 1868,
+    "t0_bjd_tdb": 2459646.2877649707,
+    "t0_error_days": 4.650767242674771e-05,
+    "period_days": 1.0914165736943078,
+    "period_error_days": 1.0430937588595482e-07
+  },
+  "quadratic_ephemeris": {
+    "epoch": 1868,
+    "t0_bjd_tdb": 2459646.287834286,
+    "t0_error_days": 6.551591295622119e-05,
+    "period_days": 1.0914165623919134,
+    "period_error_days": 1.040394997426039e-07,
+    "dp_de_days_per_epoch": -6.973458013711534e-10,
+    "dp_de_error": 4.66691794917772e-10,
+    "dp_dt_ms_per_year": -20.163300264677535,
+    "dp_dt_error": 13.494089694791134
+  },
+  "decay_significance_sigma": 1.4942319727177142,
+  "delta_bic_linear_minus_quadratic": -2.546394304819697,
+  "decay_supported_by_these_data": false,
+  "conclusion": "The TESS transit times analysed here do not support, on their own, a detection of orbital decay: the quadratic term has a significance of 1.5 sigma and Delta BIC (line minus parabola) is -2.5. The criteria are a negative period derivative, at least 3 sigma, and Delta BIC of at least 10.",
+  "median_oc_minutes": -2.715550000903022,
+  "median_uncertainty_minutes": 0.6927143593413407,
+  "large_oc_epochs": [],
+  "published_ephemeris": {
+    "dp_de": -1.082e-09,
+    "reference": "Leonardi et al. 2024",
+    "chi2_constant_period": 2838.9160883843933,
+    "chi2_with_decay": 140.48576375113498,
+    "n_transits": 119,
+    "mean_residual_minutes": -0.07461776113673955,
+    "measurement_error_minutes": 0.06350799638584417,
+    "ephemeris_error_minutes": 0.1249247944590523,
+    "offset_sigma": 0.5324481639040385,
+    "consistent_with_decay": true,
+    "sector_residuals": [
+      {
+        "sector": 20,
+        "n_transits": 21,
+        "mean_minutes": 0.3571358963157309,
+        "error_minutes": 0.15528663179240468
+      },
+      {
+        "sector": 43,
+        "n_transits": 20,
+        "mean_minutes": -0.14328731203123624,
+        "error_minutes": 0.15519474189168192
+      },
+      {
+        "sector": 44,
+        "n_transits": 20,
+        "mean_minutes": -0.2902735089132458,
+        "error_minutes": 0.15773645025045493
+      },
+      {
+        "sector": 45,
+        "n_transits": 21,
+        "mean_minutes": 0.19012800283300604,
+        "error_minutes": 0.15066476787389785
+      },
+      {
+        "sector": 71,
+        "n_transits": 19,
+        "mean_minutes": -0.14146067697633066,
+        "error_minutes": 0.1595975375351137
+      },
+      {
+        "sector": 72,
+        "n_transits": 18,
+        "mean_minutes": -0.44679279138070266,
+        "error_minutes": 0.155333413843484
+      }
+    ]
+  },
+  "literature": [
+    {
+      "key": "yee2020",
+      "label": "Yee et al. (2020)",
+      "decay_rate_ms_per_year": -29.0,
+      "error_ms_per_year": 2.0,
+      "url": "https://arxiv.org/abs/1911.09131",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract",
+      "difference_sigma": 0.6477807639841299
+    },
+    {
+      "key": "turner2021",
+      "label": "Turner et al. (2021)",
+      "decay_rate_ms_per_year": -32.53,
+      "error_ms_per_year": 1.62,
+      "url": "https://arxiv.org/abs/2012.02211",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract",
+      "difference_sigma": 0.9099193539181688
+    },
+    {
+      "key": "wong2022",
+      "label": "Wong et al. (2022)",
+      "decay_rate_ms_per_year": -29.81,
+      "error_ms_per_year": 0.94,
+      "url": "https://arxiv.org/abs/2201.08370",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract",
+      "difference_sigma": 0.7131551165071999
+    },
+    {
+      "key": "leonardi2024",
+      "label": "Leonardi et al. (2024), new light curves only",
+      "decay_rate_ms_per_year": -30.72,
+      "error_ms_per_year": 2.67,
+      "url": "https://arxiv.org/abs/2402.12120",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract",
+      "difference_sigma": 0.7674416907502848
+    },
+    {
+      "key": "leonardi2024",
+      "label": "Leonardi et al. (2024), all timings",
+      "decay_rate_ms_per_year": -31.27,
+      "error_ms_per_year": 1.23,
+      "url": "https://arxiv.org/html/2402.12120",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "full text, Eq. (4)",
+      "difference_sigma": 0.8196807249762449
+    }
+  ]
+}

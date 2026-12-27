@@ -1,0 +1,348 @@
+{
+  "run_utc": "2026-12-27T05:24:38+00:00",
+  "python": "3.12.16",
+  "packages": {
+    "lightkurve": "2.6.0",
+    "astropy": "8.0.3",
+    "astroquery": "0.4.12",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "batman-package": "2.5.3",
+    "emcee": "3.1.6",
+    "plotly": "7.3.0"
+  },
+  "seed": 20261227,
+  "analysis": {
+    "seed": 20261227,
+    "download": {
+      "mission": "TESS",
+      "author": "SPOC",
+      "exptime_seconds": 120,
+      "flux_column": "pdcsap_flux",
+      "flux_column_reason": "PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.",
+      "initial_sectors": [
+        20,
+        43,
+        44,
+        45,
+        71,
+        72
+      ]
+    },
+    "cleaning": {
+      "mask_duration_factor": 1.2,
+      "flatten_window_days": 1.0,
+      "flatten_polyorder": 2,
+      "flatten_break_tolerance_cadences": 180
+    },
+    "window": {
+      "half_width_durations": 1.5,
+      "min_window_coverage": 0.7,
+      "min_contact_coverage": 0.7,
+      "contact_half_width_days": 0.02
+    },
+    "model": {
+      "limb_darkening_law": "quadratic",
+      "supersample_factor": 3,
+      "fold_bin_minutes": 4.0,
+      "eccentricity": 0.0,
+      "omega_degrees": 90.0
+    },
+    "priors": {
+      "time_offset_minutes": [
+        -60.0,
+        60.0
+      ],
+      "radius_ratio": [
+        0.05,
+        0.2
+      ],
+      "baseline_flux": [
+        0.95,
+        1.05
+      ],
+      "baseline_slope_per_day": [
+        -0.1,
+        0.1
+      ],
+      "ln_error_scale": [
+        -2.0,
+        3.0
+      ],
+      "limb_darkening_q": [
+        0.0,
+        1.0
+      ]
+    },
+    "mcmc_profiles": {
+      "production": {
+        "walkers": 32,
+        "steps": 5000,
+        "burn_in": 1000,
+        "shape_steps": 16000
+      },
+      "ci": {
+        "walkers": 16,
+        "steps": 1200,
+        "burn_in": 400,
+        "shape_steps": 2400
+      }
+    },
+    "convergence": {
+      "min_autocorrelation_times": 50,
+      "acceptance_fraction": [
+        0.15,
+        0.7
+      ]
+    },
+    "oc": {
+      "detection_sigma": 3.0,
+      "delta_bic_threshold": 10.0,
+      "large_oc_minutes": 10.0
+    },
+    "site": {
+      "gallery_bin_minutes": 10.0,
+      "gallery_columns": 4
+    },
+    "mcmc": {
+      "profile": "production",
+      "walkers": 32,
+      "steps": 5000,
+      "burn_in": 1000,
+      "shape_steps": 16000
+    }
+  },
+  "target": {
+    "planet": "WASP-12 b",
+    "host": "WASP-12",
+    "archive_table": {
+      "name": "ps",
+      "default_parameter_set": "Leonardi et al. 2024",
+      "row_update": "2025-02-12",
+      "release_date": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "parameters": {
+      "tic_id": {
+        "value": 86396382,
+        "unit": null,
+        "source": "NASA Exoplanet Archive, table ps, column tic_id",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "ra": {
+        "value": 97.636645,
+        "unit": "deg",
+        "source": "NASA Exoplanet Archive, table ps, column ra",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "dec": {
+        "value": 29.6722662,
+        "unit": "deg",
+        "source": "NASA Exoplanet Archive, table ps, column dec",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "period": {
+        "value": 1.091418901,
+        "unit": "day",
+        "source": "NASA Exoplanet Archive, table ps, column pl_orbper",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "period_error": {
+        "value": 1.8e-08,
+        "unit": "day",
+        "source": "NASA Exoplanet Archive, table ps, column pl_orbpererr1",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "t0": {
+        "value": 2457607.519305,
+        "unit": "BJD_TDB",
+        "source": "NASA Exoplanet Archive, table ps, column pl_tranmid",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27",
+        "note": "Time system given by pl_tsystemref: BJD-TDB"
+      },
+      "t0_error": {
+        "value": 3.2e-05,
+        "unit": "day",
+        "source": "NASA Exoplanet Archive, table ps, column pl_tranmiderr1",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27"
+      },
+      "duration": {
+        "value": 0.12504166666666666,
+        "unit": "day",
+        "source": "NASA Exoplanet Archive, table ps, column pl_trandur",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27",
+        "note": "Archive value: 3.001 hours"
+      },
+      "duration_error": {
+        "value": 0.00017916666666666667,
+        "unit": "day",
+        "source": "NASA Exoplanet Archive, table ps, column pl_trandurerr1",
+        "reference": "Leonardi et al. 2024",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2025-02-12",
+        "access_date": "2026-12-27",
+        "note": "Archive value: 0.0043 hours"
+      },
+      "radius_ratio": {
+        "value": 0.11785,
+        "unit": null,
+        "source": "NASA Exoplanet Archive, table ps, column pl_ratror",
+        "reference": "Collins et al. 2017",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2019-07-08",
+        "access_date": "2026-12-27",
+        "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+      },
+      "scaled_semi_major_axis": {
+        "value": 3.039,
+        "unit": "stellar radii",
+        "source": "NASA Exoplanet Archive, table ps, column pl_ratdor",
+        "reference": "Collins et al. 2017",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2019-07-08",
+        "access_date": "2026-12-27",
+        "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+      },
+      "scaled_semi_major_axis_error": {
+        "value": 0.034,
+        "unit": "stellar radii",
+        "source": "NASA Exoplanet Archive, table ps, column pl_ratdorerr1, pl_ratdorerr2",
+        "reference": "Collins et al. 2017",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2019-07-08",
+        "access_date": "2026-12-27",
+        "note": "Larger of the two asymmetric errors"
+      },
+      "impact_parameter": {
+        "value": 0.351,
+        "unit": "stellar radii",
+        "source": "NASA Exoplanet Archive, table ps, column pl_imppar",
+        "reference": "Collins et al. 2017",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2019-07-08",
+        "access_date": "2026-12-27",
+        "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+      },
+      "impact_parameter_error": {
+        "value": 0.034,
+        "unit": "stellar radii",
+        "source": "NASA Exoplanet Archive, table ps, column pl_impparerr1, pl_impparerr2",
+        "reference": "Collins et al. 2017",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+        "row_update": "2019-07-08",
+        "access_date": "2026-12-27",
+        "note": "Larger of the two asymmetric errors"
+      }
+    },
+    "published_decay": {
+      "dp_de": -1.082e-09,
+      "dp_de_error": 4.2e-11,
+      "unit": "day per epoch",
+      "applies_to": "Leonardi et al. 2024",
+      "source": "Leonardi et al. (2024), arXiv full text, Eq. (4): quadratic fit to the new and all literature timings",
+      "url": "https://arxiv.org/html/2402.12120",
+      "access_date": "2026-12-27",
+      "note": "The archive default T0 and period come from this quadratic fit. Table ps does not list the dP/dE term."
+    }
+  },
+  "data": [
+    {
+      "sector": 20,
+      "file": "tess2019357164649-s0020-0000000086396382-0165-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 18954,
+      "flux_column": "pdcsap_flux",
+      "data_release": 73,
+      "pipeline_version": "spoc-5.0.96-20230729",
+      "file_date": "2023-08-18",
+      "crowdsap": 0.98976409,
+      "sha256": "bf74a16f6e0c40b693a66de922e142d446cb44cee5bb7f26843062e436957f63"
+    },
+    {
+      "sector": 43,
+      "file": "tess2021258175143-s0043-0000000086396382-0214-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 17804,
+      "flux_column": "pdcsap_flux",
+      "data_release": 62,
+      "pipeline_version": "spoc-5.0.45-20211006",
+      "file_date": "2021-10-17",
+      "crowdsap": 0.99000674,
+      "sha256": "e3d5c6f76884014ec1dec1eb60f04eaf734330a7abd8eef99141f49df03b2493"
+    },
+    {
+      "sector": 44,
+      "file": "tess2021284114741-s0044-0000000086396382-0215-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 17466,
+      "flux_column": "pdcsap_flux",
+      "data_release": 64,
+      "pipeline_version": "spoc-5.0.50-20211123",
+      "file_date": "2021-11-29",
+      "crowdsap": 0.98549402,
+      "sha256": "fab2038adf1134d3d5069c2dc5e01f2bcd17a7d524629edb669118a11b204e0a"
+    },
+    {
+      "sector": 45,
+      "file": "tess2021310001228-s0045-0000000086396382-0216-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 18089,
+      "flux_column": "pdcsap_flux",
+      "data_release": 65,
+      "pipeline_version": "spoc-5.0.54-20211208",
+      "file_date": "2021-12-10",
+      "crowdsap": 0.98440188,
+      "sha256": "1ac919f1a4b472b7d6c1911901e4f967e222cec8559204c58c3b091d995f5d06"
+    },
+    {
+      "sector": 71,
+      "file": "tess2023289093419-s0071-0000000086396382-0266-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 18677,
+      "flux_column": "pdcsap_flux",
+      "data_release": 100,
+      "pipeline_version": "spoc-5.0.101-20231004",
+      "file_date": "2023-11-15",
+      "crowdsap": 0.98661453,
+      "sha256": "2e112a9352bab08e4e3228daebb9b53d6fe829378fea7b5a4aafcbed7187e844"
+    },
+    {
+      "sector": 72,
+      "file": "tess2023315124025-s0072-0000000086396382-0267-s_lc.fits",
+      "cadence_seconds": 120,
+      "n_points": 18292,
+      "flux_column": "pdcsap_flux",
+      "data_release": 102,
+      "pipeline_version": "spoc-5.0.103-20231116",
+      "file_date": "2023-12-10",
+      "crowdsap": 0.98916399,
+      "sha256": "5330ed8251ef5ece4c96ecb55023652f1014a2a007af4df9fcc438fd9fbdb586"
+    }
+  ]
+}
