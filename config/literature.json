@@ -1,0 +1,54 @@
+{
+  "decay_rates": [
+    {
+      "key": "yee2020",
+      "label": "Yee et al. (2020)",
+      "decay_rate_ms_per_year": -29.0,
+      "error_ms_per_year": 2.0,
+      "url": "https://arxiv.org/abs/1911.09131",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract"
+    },
+    {
+      "key": "turner2021",
+      "label": "Turner et al. (2021)",
+      "decay_rate_ms_per_year": -32.53,
+      "error_ms_per_year": 1.62,
+      "url": "https://arxiv.org/abs/2012.02211",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract"
+    },
+    {
+      "key": "wong2022",
+      "label": "Wong et al. (2022)",
+      "decay_rate_ms_per_year": -29.81,
+      "error_ms_per_year": 0.94,
+      "url": "https://arxiv.org/abs/2201.08370",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract"
+    },
+    {
+      "key": "leonardi2024",
+      "label": "Leonardi et al. (2024), new light curves only",
+      "decay_rate_ms_per_year": -30.72,
+      "error_ms_per_year": 2.67,
+      "url": "https://arxiv.org/abs/2402.12120",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "abstract"
+    },
+    {
+      "key": "leonardi2024",
+      "label": "Leonardi et al. (2024), all timings",
+      "decay_rate_ms_per_year": -31.27,
+      "error_ms_per_year": 1.23,
+      "url": "https://arxiv.org/html/2402.12120",
+      "access_date": "2026-12-27",
+      "status": "verified",
+      "where": "full text, Eq. (4)"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "seed": 20261227,
+  "download": {
+    "mission": "TESS",
+    "author": "SPOC",
+    "exptime_seconds": 120,
+    "flux_column": "pdcsap_flux",
+    "flux_column_reason": "PDCSAP removes common instrumental trends and corrects for flux from neighbouring stars in the aperture. SAP keeps both effects.",
+    "initial_sectors": [20, 43, 44, 45, 71, 72]
+  },
+  "cleaning": {
+    "mask_duration_factor": 1.2,
+    "flatten_window_days": 1.0,
+    "flatten_polyorder": 2,
+    "flatten_break_tolerance_cadences": 180
+  },
+  "window": {
+    "half_width_durations": 1.5,
+    "min_window_coverage": 0.7,
+    "min_contact_coverage": 0.7,
+    "contact_half_width_days": 0.02
+  },
+  "model": {
+    "limb_darkening_law": "quadratic",
+    "supersample_factor": 3,
+    "fold_bin_minutes": 4.0,
+    "eccentricity": 0.0,
+    "omega_degrees": 90.0
+  },
+  "priors": {
+    "time_offset_minutes": [-60.0, 60.0],
+    "radius_ratio": [0.05, 0.2],
+    "baseline_flux": [0.95, 1.05],
+    "baseline_slope_per_day": [-0.1, 0.1],
+    "ln_error_scale": [-2.0, 3.0],
+    "limb_darkening_q": [0.0, 1.0]
+  },
+  "mcmc_profiles": {
+    "production": {"walkers": 32, "steps": 5000, "burn_in": 1000, "shape_steps": 16000},
+    "ci": {"walkers": 16, "steps": 1200, "burn_in": 400, "shape_steps": 2400}
+  },
+  "convergence": {
+    "min_autocorrelation_times": 50,
+    "acceptance_fraction": [0.15, 0.7]
+  },
+  "oc": {
+    "detection_sigma": 3.0,
+    "delta_bic_threshold": 10.0,
+    "large_oc_minutes": 10.0
+  },
+  "site": {
+    "gallery_bin_minutes": 10.0,
+    "gallery_columns": 4
+  }
+}

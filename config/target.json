@@ -1,0 +1,157 @@
+{
+  "planet": "WASP-12 b",
+  "host": "WASP-12",
+  "archive_table": {
+    "name": "ps",
+    "default_parameter_set": "Leonardi et al. 2024",
+    "row_update": "2025-02-12",
+    "release_date": "2025-02-12",
+    "access_date": "2026-12-27"
+  },
+  "parameters": {
+    "tic_id": {
+      "value": 86396382,
+      "unit": null,
+      "source": "NASA Exoplanet Archive, table ps, column tic_id",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "ra": {
+      "value": 97.636645,
+      "unit": "deg",
+      "source": "NASA Exoplanet Archive, table ps, column ra",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "dec": {
+      "value": 29.6722662,
+      "unit": "deg",
+      "source": "NASA Exoplanet Archive, table ps, column dec",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "period": {
+      "value": 1.091418901,
+      "unit": "day",
+      "source": "NASA Exoplanet Archive, table ps, column pl_orbper",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "period_error": {
+      "value": 1.8e-08,
+      "unit": "day",
+      "source": "NASA Exoplanet Archive, table ps, column pl_orbpererr1",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "t0": {
+      "value": 2457607.519305,
+      "unit": "BJD_TDB",
+      "source": "NASA Exoplanet Archive, table ps, column pl_tranmid",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27",
+      "note": "Time system given by pl_tsystemref: BJD-TDB"
+    },
+    "t0_error": {
+      "value": 3.2e-05,
+      "unit": "day",
+      "source": "NASA Exoplanet Archive, table ps, column pl_tranmiderr1",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27"
+    },
+    "duration": {
+      "value": 0.12504166666666666,
+      "unit": "day",
+      "source": "NASA Exoplanet Archive, table ps, column pl_trandur",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27",
+      "note": "Archive value: 3.001 hours"
+    },
+    "duration_error": {
+      "value": 0.00017916666666666667,
+      "unit": "day",
+      "source": "NASA Exoplanet Archive, table ps, column pl_trandurerr1",
+      "reference": "Leonardi et al. 2024",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2025-02-12",
+      "access_date": "2026-12-27",
+      "note": "Archive value: 0.0043 hours"
+    },
+    "radius_ratio": {
+      "value": 0.11785,
+      "unit": null,
+      "source": "NASA Exoplanet Archive, table ps, column pl_ratror",
+      "reference": "Collins et al. 2017",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2019-07-08",
+      "access_date": "2026-12-27",
+      "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+    },
+    "scaled_semi_major_axis": {
+      "value": 3.039,
+      "unit": "stellar radii",
+      "source": "NASA Exoplanet Archive, table ps, column pl_ratdor",
+      "reference": "Collins et al. 2017",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2019-07-08",
+      "access_date": "2026-12-27",
+      "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+    },
+    "scaled_semi_major_axis_error": {
+      "value": 0.034,
+      "unit": "stellar radii",
+      "source": "NASA Exoplanet Archive, table ps, column pl_ratdorerr1, pl_ratdorerr2",
+      "reference": "Collins et al. 2017",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2019-07-08",
+      "access_date": "2026-12-27",
+      "note": "Larger of the two asymmetric errors"
+    },
+    "impact_parameter": {
+      "value": 0.351,
+      "unit": "stellar radii",
+      "source": "NASA Exoplanet Archive, table ps, column pl_imppar",
+      "reference": "Collins et al. 2017",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2019-07-08",
+      "access_date": "2026-12-27",
+      "note": "Collins et al. (2017) gives a complete, self-consistent set of shape parameters. Used as prior or starting value only."
+    },
+    "impact_parameter_error": {
+      "value": 0.034,
+      "unit": "stellar radii",
+      "source": "NASA Exoplanet Archive, table ps, column pl_impparerr1, pl_impparerr2",
+      "reference": "Collins et al. 2017",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+ps+where+pl_name='WASP-12+b'&format=json",
+      "row_update": "2019-07-08",
+      "access_date": "2026-12-27",
+      "note": "Larger of the two asymmetric errors"
+    }
+  },
+  "published_decay": {
+    "dp_de": -1.082e-09,
+    "dp_de_error": 4.2e-11,
+    "unit": "day per epoch",
+    "applies_to": "Leonardi et al. 2024",
+    "source": "Leonardi et al. (2024), arXiv full text, Eq. (4): quadratic fit to the new and all literature timings",
+    "url": "https://arxiv.org/html/2402.12120",
+    "access_date": "2026-12-27",
+    "note": "The archive default T0 and period come from this quadratic fit. Table ps does not list the dP/dE term."
+  }
+}
